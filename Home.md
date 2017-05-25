@@ -20,7 +20,9 @@ Welcome to the MyExperienceAlgorithm wiki!
 >                                 }
 >                             }
 >                         }
-***** array result:
+
+-array result:
+
 > arr_result = [
 > {list: "MO,TU", value: "0900 - 1700"},
 > {list: "WE,FR", value: "1000 - 1800"},
