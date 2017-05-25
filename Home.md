@@ -29,7 +29,19 @@ Welcome to the MyExperienceAlgorithm wiki!
 *  `{list: "TH", value: "1100 - 1730"}]`
 
 2. create tree folder
+* `var items = [`
+* `{id: 1, parentId: '', documents: [{id: 1}, {id: 2}]},`
+* `{id: 2, parentId: 1, documents: [{id: 1}, {id: 2}]},`
+* `{id: 3, parentId: 1, documents: [{id: 1}, {id: 2}]},`
+* `{id: 4, parentId: 2, documents: [{id: 2}]},`
+* `{id: 5, parentId: 2, documents: [{id: 1}, {id: 2}]},`
+* `{id: 6, parentId: 4, documents: [{id: 1}, {id: 2}]},`
+* `{id: 7, parentId: '', documents: [{id: 1}, {id: 2}]},`
+* `{id: 8, parentId: 5, documents: [{id: 2}]},`
+* `{id: 9, parentId: 1, documents: [{id: 1}, {id: 2}]}`
+* `];`
 
+* `function create_tree_folder(items) {`
 * `var map = {}`
 * `for (var i = 0; i < items.length; i++) `
 * `{`
@@ -55,3 +67,4 @@ Welcome to the MyExperienceAlgorithm wiki!
 * `}`
 * `}`
 * `$scope.data = newArray;`
+* `}`
