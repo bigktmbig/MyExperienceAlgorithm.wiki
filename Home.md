@@ -27,3 +27,31 @@ Welcome to the MyExperienceAlgorithm wiki!
 *  `{list: "MO,TU", value: "0900 - 1700"},`
 *  `{list: "WE,FR", value: "1000 - 1800"},`
 *  `{list: "TH", value: "1100 - 1730"}]`
+
+2. create tree folder
+
+* `var map = {}`
+* `for (var i = 0; i < items.length; i++) `
+* `{`
+* `items[i].nodes = [];     `
+* `items[i].count_document =  items[i].documents.length`
+* `map[items[i].id] = items[i];`
+
+* `}`
+* `var newArray = [];`
+* `for (var id in map) `
+* `{`
+* `var item = map[id];`
+* `var parent = map[item.parentId];`
+* `if (parent) {`
+* `parent.nodes = parent.nodes || null;`
+* `parent.nodes.push(item);`
+* `} `
+* `else`
+* `{ `
+* `item.nodes = item.nodes||null;`
+* `item.check_parentFolder = 1;`
+* `newArray.push(item);`
+* `}`
+* `}`
+* `$scope.data = newArray;`
