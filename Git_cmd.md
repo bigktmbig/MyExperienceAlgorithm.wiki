@@ -1,2 +1,3 @@
 LINUX:
 * check exist ssh key: ls -al ~/.ssh, cat ~/.ssh/id_rsa.pub or cat ~/.ssh/id_dsa.pub
+* Create new ssh key: ssh-keygen -t rsa -b 4096 -C "your_email@example.com"-> enter-> enter ...
