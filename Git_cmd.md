@@ -1,3 +1,7 @@
 LINUX:
 * check exist ssh key: ls -al ~/.ssh, cat ~/.ssh/id_rsa.pub or cat ~/.ssh/id_dsa.pub
-* Create new ssh key: ssh-keygen -t rsa -b 4096 -C "your_email@example.com"-> enter-> enter ...
+* Create new ssh key: ssh-keygen -> enter-> enter ...
+_`mkdir ~/.ssh`_
+_`vim known_hosts - if you already have known_hosts, skip this.`_
+_`ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts`_
+_`ssh-keygen -t rsa -C "user.email"`_
