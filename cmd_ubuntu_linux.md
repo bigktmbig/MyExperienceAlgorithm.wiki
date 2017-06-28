@@ -5,4 +5,5 @@
 `sudo ufw allow 6784`
 * check connect
 `nc -l 6784` or `lsof -i`
+* check OS: lsb_release -a
 
