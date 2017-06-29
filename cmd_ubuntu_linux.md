@@ -11,3 +11,8 @@
 1. `sudo apt-get install -y nodejs`
 * permision denied
 `chmod -R 777 update_server.sh`
+* list enviroment variable
+`printenv`
+* remove env
+`unset GNUPLOT_DRIVER_DIR`
+
