@@ -5,4 +5,4 @@
 * export db:
 `mongodump --db cit_room_chat --out D:\`
 * restore db:
-`mongodump --db cit_room_chat D:\cit_room_chat`
+`mongorestore --db cit_room_chat D:\cit_room_chat`
