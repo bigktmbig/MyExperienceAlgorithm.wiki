@@ -1,0 +1,1 @@
+* download: plink.exe and then cut to C:\. In ssh tunnel, path C:\plink.exe(hedisql).
