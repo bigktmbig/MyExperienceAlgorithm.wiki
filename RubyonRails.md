@@ -6,12 +6,12 @@
 * create schema table(Posts): `rails g migration create_Posts` then run: `rake db:migrate`
 * create all: controller, model, view, db schema,...: `rails generate scaffold Comment body:text`
 * authenticate available(https://github.com/plataformatec/devise): 
-1. gem 'devise'
-1. rails generate devise:install
-1. rails generate devise User
-1. root to: 'home#index'
-1. rails generate devise:views users
-1. rails generate devise:controllers users
+1. `gem 'devise'`(add to Gemfile file)
+1. `rails generate devise:install`
+1. `rails generate devise User`
+1. root to(routes.rb): `root 'home#index'`
+1. `rails generate devise:views users`
+1. `rails generate devise:controllers users`
 
 **Vagrant cmd:**
 * start: `vagrant up`
