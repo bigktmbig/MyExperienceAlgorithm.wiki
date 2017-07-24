@@ -12,3 +12,8 @@
 1. root to: 'home#index'
 1. rails generate devise:views users
 1. rails generate devise:controllers users
+
+**Vagrant cmd:**
+* start: `vagrant up`
+* stop: `vagrant halt/resume`
+* reset VM: `vagrant destroy/reload`
