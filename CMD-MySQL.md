@@ -3,3 +3,5 @@
 * show all db: `->show databases;`
 * use db(db name: 'bigdb'): `->use bigdb;`
 * show all tables: `->show tables;`
+* show record with id = 8: `select * from user where id=8;`
+* update table user with type = 3: `update user set type=3 where id=8;`
