@@ -21,7 +21,7 @@
 * create collection(collection name: 'bigcollection'):`->db.createCollection("bigclollection")`
 * drop collection(collection name: 'bigcollection'):`->db.bigcollection.drop()`
 * insert field for all document: `db.bigcollection.update({}, {$set: {isGolden: false}}, {multi: true})`
-
+* remove a field for all document: `db.bigcollection.update({}, {$unset: {"big_field": ''}}, {multi: true})`
 
 
 * Datatype in mongodb:
