@@ -18,8 +18,9 @@
 
 
 * show all collection:`->show collections`
-* create collection(collection name: 'bigclollection'):`->db.createCollection("bigclollection")`
+* create collection(collection name: 'bigcollection'):`->db.createCollection("bigclollection")`
 * drop collection(collection name: 'bigcollection'):`->db.bigcollection.drop()`
+* insert field for all document: `db.bigcollection.update({}, {$set: {isGolden: false}}, {multi: true})`
 
 
 
