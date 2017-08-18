@@ -17,3 +17,9 @@
 * start: `vagrant up`
 * stop: `vagrant halt/resume`
 * reset VM: `vagrant destroy/reload`
+
+
+
+
+**rails methods**
+* Delete a record in Paragraph class belong to Post class: `post.paragraphs.delete(Paragraph.find(paragraph_id))`
