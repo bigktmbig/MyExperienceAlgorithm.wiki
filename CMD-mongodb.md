@@ -22,6 +22,8 @@
 * drop collection(collection name: 'bigcollection'):`->db.bigcollection.drop()`
 * insert field for all document: `db.bigcollection.update({}, {$set: {isGolden: false}}, {multi: true})`
 * remove a field for all document: `db.bigcollection.update({}, {$unset: {"big_field": ''}}, {multi: true})`
+* insert a object in a array object: `db.bigcollection.update({},{$push:{ "friends" : {"status" : 0} }},{ multi: true })`
+* insert empty array: `db.bigcollection.update({},{$set:{ "friends" : []}},{ multi: true });`
 
 
 * Datatype in mongodb:
