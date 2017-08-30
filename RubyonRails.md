@@ -24,4 +24,4 @@
 **rails methods**
 * Delete a record in Paragraph class belong to Post class: `post.paragraphs.delete(Paragraph.find(paragraph_id))`
 * Create, add, remove (table, column): `rails generate migrate addColumnABCTable`
-* display data: in controller(`puts "123"`) and in view(variableName.inspect ex: `@var_name.inspect`)
+* display data: in controller(`puts @var_name.inspect`) and in view(variableName.inspect ex: `@var_name.inspect`)
