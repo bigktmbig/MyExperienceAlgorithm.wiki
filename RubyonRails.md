@@ -5,6 +5,7 @@
 * create schema all table: `rake db:schema:dump`
 * create schema table(Posts): `rails g migration create_Posts` then run: `rake db:migrate`
 * create all: controller, model, view, db schema,...: `rails generate scaffold Comment body:text`
+* create controller only: `rails g controller ControllerName action1 action2 --skip-template-engine`
 * authenticate available(https://github.com/plataformatec/devise): 
 1. `gem 'devise'`(add to Gemfile file)
 1. `rails generate devise:install`
