@@ -30,3 +30,16 @@
 
 **bundle**
 * in instances we can use: `bundle exec lib_name .(wheneverize .)`
+
+
+**Cronjob whenever**
+* install whenever: Gemfile(gem 'whenever', :require => false), cd in app folder(`cd /apps/my-great-project`), run cmd create config/schedule.rb file(`bundle exec wheneverize .`).
+* edit schedule.rb file:
+`set :environment, "development"`
+`set :output, "#{path}/log/cron_log.log"`
+`every 2.minutes do	`
+`command "echo 'Big Came here'"`
+`end`
+* update crontab file: `whenever --update-crontab`
+* check list `crontab: crontab -l`
+* run server: `rails s`
