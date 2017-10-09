@@ -6,3 +6,8 @@ LINUX:
 _`vim known_hosts - if you already have known_hosts, skip this.`_
 _`ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts`_
 _`ssh-keygen -t rsa -C "user.email"`_)
+
+** add .gitignore **
+`echo "" > .gitignore` then 
+`git add .gitignore` then 
+`git commit -m "message" .gitignore`
