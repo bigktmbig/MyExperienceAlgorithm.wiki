@@ -41,5 +41,6 @@
 `command "echo 'Big Came here'"`
 `end`
 * update crontab file: `whenever --update-crontab`
-* check list `crontab: crontab -l`
+* check list crontab: `crontab -l`
+* remove all cronjob: `crontab -r`
 * run server: `rails s`
