@@ -1,0 +1,1 @@
+* Your connection is not private in locahost: `chrome://flags/#allow-insecure-localhost` in address bar then enable `Allow invalid certificates for resources loaded from localhost.`
