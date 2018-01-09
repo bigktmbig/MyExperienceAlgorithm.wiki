@@ -6,3 +6,5 @@
 * show record with id = 8: `select * from user where id=8;`
 * update table user with type = 3: `update user set type=3 where id=8;`
 * show struct of table: `describe [table_name](user)`
+* return more records when you used "GROUP_CONCAT": `$query = 'SET SESSION group_concat_max_len=1000000';`
+			`mysql_query($query);`
