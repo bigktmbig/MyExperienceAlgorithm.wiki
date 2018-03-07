@@ -1,4 +1,4 @@
-* !# bin/bash --login
+* `#!/bin/bash --login`
 * show all docker: `ls` (docker-enter katty pesome)
 * truy cập pesome container: `cd pesome`
 * show all docker(web, database): `sudo docker ps`
