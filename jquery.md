@@ -15,3 +15,9 @@
       `}`
     `});`
   `});`
+
+
+**hide modal**
+$(document).on('hidden.bs.modal', function () {
+		$('#image-gallery-image').attr('src', "");
+	});
