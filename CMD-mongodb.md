@@ -26,8 +26,8 @@
 * insert a object in a array object: `db.bigcollection.update({},{$push:{ "friends" : {"status" : 0} }},{ multi: true })`
 * insert empty array: `db.bigcollection.update({},{$set:{ "friends" : []}},{ multi: true });`
 * db.pbses.update({}, {$rename: {"total": "total_all"}}, false, true);
-db.pbses.find().snapshot().forEach( function (x) { x.services.price_si_usd = x.services.price; delete x.services.price; db.pbses.save(x); });
-db.pbsses.find({ 'services.0.price': { $exists: 1 } }).snapshot().forEach(function(item){for(i = 0; i != item.services.length; ++i){item.services[i].price_si_usd = item.services[i].price;delete item.services[i].price;}db.pbsses.update({_id: item._id}, item);});
+* db.pbses.find().snapshot().forEach( function (x) { x.services.price_si_usd = x.services.price; delete x.services.price; db.pbses.save(x); });
+* db.pbsses.find({ 'services.0.price': { $exists: 1 } }).snapshot().forEach(function(item){for(i = 0; i != item.services.length; ++i){item.services[i].price_si_usd = item.services[i].price;delete item.services[i].price;}db.pbsses.update({_id: item._id}, item);});
 
 * Datatype in mongodb:
 * `String − This is the most commonly used datatype to store the data. String in MongoDB must be UTF-8 valid.`
