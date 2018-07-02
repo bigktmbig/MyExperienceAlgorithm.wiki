@@ -11,3 +11,58 @@
 `});`
 `$scope.$on('$destroy', destroy_data);`
 
+** EXPORT PDF **
+$scope.exportData = function(){
+
+            const PAGE_HEIGHT = 787;                                                                                                                                                            
+            const PAGE_WIDTH = 500;
+            // const PAGE_HEIGHT = 700;
+            // const PAGE_WIDTH = 500;
+            const content = [];
+            const splitImage = function(img, content, callback) {
+                return function () {
+                    const canvas = document.createElement('canvas');
+                    const ctx    = canvas.getContext('2d');
+                    const printHeight = img.height * PAGE_WIDTH / img.width;
+
+                    canvas.width = PAGE_WIDTH;
+
+                    for (let pages = 0; printHeight > pages * PAGE_HEIGHT; pages++) {
+                        canvas.height = Math.min(PAGE_HEIGHT, printHeight - pages * PAGE_HEIGHT);
+                        ctx.drawImage(img, 0, -pages * PAGE_HEIGHT, canvas.width, printHeight);
+                        content.push({ image: canvas.toDataURL(), margin: [0, 5], width: PAGE_WIDTH });
+                    }
+
+                    callback();
+                }
+            };
+
+            html2canvas(document.getElementById('extable')).then(function(canvas) {
+                var data = canvas.toDataURL();
+                var width = canvas.width;
+                var height = canvas.height;
+                var image = data;
+                var printHeight = height * PAGE_WIDTH / width;
+
+                console.log(PAGE_WIDTH);
+                console.log(PAGE_HEIGHT);
+                console.log(printHeight);
+                if (printHeight > PAGE_HEIGHT) {
+                    var img = new Image();
+                    img.onload = splitImage(img, content, function () {
+                        var docDefinition = {                          
+                            content: content
+                        };
+                        pdfMake.createPdf(docDefinition).download("barcode.pdf");
+                    });
+                    img.src = image;
+                    return;
+                }
+
+                content.push({ image, margin: [0, 5], width: PAGE_WIDTH });
+                var docDefinition = {                          
+                    content: content
+                };
+                pdfMake.createPdf(docDefinition).download("barcode.pdf");
+            });
+        }
