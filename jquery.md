@@ -23,19 +23,4 @@ $(document).on('hidden.bs.modal', function () {
 	});
 
 ** scroll call ajax **
-`$(window).scroll(function(){`
-        `if($(window).scrollTop() + $(window).height() > $(document).height() - 100) {`
-            `$('.s3cc-fixed').css('position','static');`
-        `}else{`
-            `$('.s3cc-fixed').css('position','fixed');`
-        `}`
-    `});`
-
-or
-`$(window).on("scroll", function() {`
-	`var scrollHeight = $(document).height();`
-	`var scrollPosition = $(window).height() + $(window).scrollTop();`
-	`if ((scrollHeight - scrollPosition) / scrollHeight === 0) {`
-	    `// when scroll to bottom of the page`
-	`}`
-`});`
+($(window).scrollTop()+$(window).height())>($('#container_categories').height() + 523)
