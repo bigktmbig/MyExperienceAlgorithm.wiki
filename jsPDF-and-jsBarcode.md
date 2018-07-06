@@ -1,35 +1,34 @@
 * js
-`$(document).ready(function() {`
-  `$("#pdfDownloader").click(function() {`
+$(document).ready(function() {
+  $("#pdfDownloader").click(function() {
 
-    `var pdf = new jsPDF('p', 'pt', 'a4', true);`
+    var pdf = new jsPDF('p', 'pt', 'a4');
+    pdf.deletePage(1);
 
-    `var pdfName = 'test.pdf';`
+    var pdfName = 'test.pdf';
 
-        `var options = {};`
+        var options = {split: false};
 
-        `var $divs = $('.renderMe'); `
-        `var numRecursionsNeeded = $divs.length -1;`
-        `var currentRecursion=0;`
+        var $divs = $('.renderMe'); 
+        var numRecursionsNeeded = $divs.length - 1;
+        var currentRecursion=0;
 
-        `function recursiveAddHtmlAndSave(currentRecursion, totalRecursions){`
-            `if(currentRecursion==totalRecursions){`
-                `pdf.save(pdfName);`
-            `}else{`
-                `currentRecursion++;`
-                `pdf.addPage();`
-                `pdf.fromHTML($('.renderMe')[currentRecursion], 15, 20, options, function(){`
-                    `console.log(currentRecursion);`
-                    `recursiveAddHtmlAndSave(currentRecursion, totalRecursions)`
-                `});`
-            `}`
-        `}`
+        function recursiveAddHtmlAndSave(currentRecursion, totalRecursions){
+            if(currentRecursion==totalRecursions){
+                pdf.save(pdfName);
+            }else{
+                currentRecursion++;
+                pdf.addPage(250,350);
+                pdf.fromHTML($('.renderMe')[currentRecursion], 15, 20, options, function(){
+                    console.log(currentRecursion);
+                    recursiveAddHtmlAndSave(currentRecursion, totalRecursions)
+                });
+            }
+        }
 
-        `pdf.fromHTML($('.renderMe')[currentRecursion], 15, 20, options, function(){`
-            `recursiveAddHtmlAndSave(currentRecursion, numRecursionsNeeded);`
-        `});`
-  `});`
-`})`
+            recursiveAddHtmlAndSave(currentRecursion, numRecursionsNeeded);
+  });
+})
 
 *html
 <div class="renderMe" style="width:300px;">
