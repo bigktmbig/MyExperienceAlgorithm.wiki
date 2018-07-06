@@ -12,3 +12,10 @@
 `var unique = getUniqueElements(['cat', 'dog', 'cat']);`
 
 `console.log(unique);`
+
+* Get difference value of arr1 with arr2:
+`Array.prototype.difference = function(e) {`
+    `return this.filter(function(i) {`
+      `return e.indexOf(i) < 0;`
+    `});`
+`};`
