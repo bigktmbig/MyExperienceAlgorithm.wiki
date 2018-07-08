@@ -31,47 +31,23 @@ $(document).ready(function() {
 })
 
 *html
-<div class="renderMe" style="width:300px;">
-  <p>Test</p>
-  1 2 3 4 5
-  <br />
+<div class="renderMe">
   <img src="http://i.imgur.com/phhLOjM.jpg" alt="" width="175">
-  <br />
 </div>
-<div class="renderMe" style="width:300px;">
-  <p>Test</p>
-  1 2 3 4 5
-  <br />
+<div class="renderMe">
   <img src="http://i.imgur.com/phhLOjM.jpg" alt="" width="175">
-  <br />
 </div>
-<div class="renderMe" style="width:300px;">
-  <p>Test</p>
-  1 2 3 4 5
-  <br />
+<div class="renderMe">
   <img src="http://i.imgur.com/phhLOjM.jpg" alt="" width="175">
-  <br />
 </div>
-<div class="renderMe" style="width:300px;">
-  <p>Test</p>
-  1 2 3 4 5
-  <br />
+<div class="renderMe">
   <img src="http://i.imgur.com/phhLOjM.jpg" alt="" width="175">
-  <br />
 </div>
-<div class="renderMe" style="width:300px;">
-  <p>Test</p>
-  1 2 3 4 5
-  <br />
+<div class="renderMe">
   <img src="http://i.imgur.com/phhLOjM.jpg" alt="" width="175">
-  <br />
 </div>
-<div class="renderMe" style="width:300px;">
-  <p>Test</p>
-  1 2 3 4 5
-  <br />
+<div class="renderMe">
   <img src="http://i.imgur.com/phhLOjM.jpg" alt="" width="175">
-  <br />
 </div> 
 <button type="button" id="pdfDownloader">jsPDF</button>
 
