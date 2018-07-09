@@ -23,4 +23,13 @@ $(document).on('hidden.bs.modal', function () {
 	});
 
 ** scroll call ajax **
-($(window).scrollTop()+$(window).height())>($('#container_categories').height() + 523)
+var loading = true;
+		$(window).scroll(function(){
+			if(loading==true){
+				if(($(window).scrollTop()+$(window).height())>($('#container_categories').height() + 523)){}
+})
+
+** find and set value by class name **
+$('#categories_filter_'+categories[i_jc]+' select.prices').on('change', function (evt) {
+						$(this).parents('.freshspoke-header-section__filter_select').find('input.filter-pri').val(evt.target.selectedOptions[0].value);
+					});
