@@ -110,21 +110,8 @@ $scope.exportData = function(){
 
             var pdfName = 'barcode.pdf';
 
-            // var elementHandlers = {
-            //     '.pro-name': function (element, renderer) {
-            //         return true;
-            //     },
-            //     '.pro-code': function (element, renderer) {
-            //         return true;
-            //     },
-            //     '.pro-price': function (element, renderer) {
-            //         return true;
-            //     }
-            // };
-
             const options = {
-                pagesplit: false,
-                // elementHandlers: elementHandlers
+                pagesplit: false
             };
 
             const svg = $('#export_barcode').find('svg');
@@ -195,7 +182,7 @@ $scope.exportData = function(){
                         var width_tmp = 0;
 
                         for (var j_f = 0; j_f < page_bt*1; j_f++) {
-                            width_tmp += div_width*j_f;
+                            width_tmp = div_width*j_f;
 
                             pdf.text(escapeTextforPdf(pro_name[currentRecursion].textContent), margin_left_name+width_tmp, height_name);
                             svg2pdf(svg[currentRecursion], pdf, {
@@ -214,7 +201,7 @@ $scope.exportData = function(){
                     if (items_rest!=0 & currentRecursion == items_full) {
                         var width_tmp = 0;
                         for (var i_r = 0; i_r < items_rest; i_r++) {
-                            width_tmp += div_width*i_r;
+                            width_tmp = div_width*i_r;
 
                             pdf.text(escapeTextforPdf(pro_name[currentRecursion].textContent), margin_left_name+width_tmp, height_name);
                             svg2pdf(svg[currentRecursion], pdf, {
@@ -235,7 +222,6 @@ $scope.exportData = function(){
 
             recursiveAddHtmlAndSave(currentRecursion, numRecursionsNeeded);
         }
-
 * html
 <section id="export_barcode" style="width:auto !important; padding-right: 0px !important;padding-left: 0px !important;">
                 <div ng-repeat="service_tmp in arr_print_bc">
