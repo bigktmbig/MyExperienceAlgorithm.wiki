@@ -127,18 +127,20 @@ $scope.exportData = function(){
                 // elementHandlers: elementHandlers
             };
 
-            const divs = $('.render');
             const svg = $('#export_barcode').find('svg');
+            const divs = $('#export_barcode').find('.render');
+            const element_col = $('#export_barcode').find('.item-center');
             const pro_name = $('#export_barcode').find('.pro-name');
             const pro_code = $('#export_barcode').find('.pro-code');
             const pro_price = $('#export_barcode').find('.pro-price');
 
-            var numRecursionsNeeded = divs.length;
+            var qty_col = element_col.length;
             var currentRecursion = -1;
             const page_height = $scope.barcode_size?(1*$scope.barcode_size.height):22;                                                                                                                                                            
             const page_width = $scope.barcode_size?(1*$scope.barcode_type*$scope.barcode_size.width):35;
             const div_width = $scope.barcode_size?(1*$scope.barcode_size.width):35;
 
+            var numRecursionsNeeded = divs.length;
             const page_bt = $scope.barcode_type;
             const per_tmp = $scope.barcode_size.fontSize*3.779528/2;
             const add_tmp = $scope.barcode_size.fontSize*4/3;
@@ -185,33 +187,34 @@ $scope.exportData = function(){
                         margin_left_name = add_tmp;
                     }
 
-                    var items_full = parseInt(totalRecursions/page_bt*1);
-                    var items_rest = parseInt(totalRecursions-(page_bt*items_full));
+                    var items_full = parseInt(qty_col/page_bt*1);
+                    var items_rest = parseInt(qty_col-(page_bt*items_full));
 
-                    for (var i_f = 0; i_f < items_full; i_f++) {
-                        var height_tmp = page_height*i_f;
+                    if(currentRecursion < items_full){
+                        var height_tmp = page_height*(currentRecursion-1);
                         var width_tmp = 0;
+
                         for (var j_f = 0; j_f < page_bt*1; j_f++) {
                             width_tmp += div_width*j_f;
 
-                            pdf.text(escapeTextforPdf(pro_name[currentRecursion].textContent), margin_left_name+width_tmp, height_name+height_tmp);
+                            pdf.text(escapeTextforPdf(pro_name[currentRecursion].textContent), margin_left_name+width_tmp, height_name);
                             svg2pdf(svg[currentRecursion], pdf, {
                                 xOffset: margin_left_bc+width_tmp,
-                                yOffset: height_bc+height_tmp,
+                                yOffset: height_bc,
                                 width: svg[0].clientWidth,
                                 height: svg[0].clientHeight,
                                 scale: 1
                             });
 
-                            pdf.text(escapeTextforPdf(pro_code[currentRecursion].textContent), margin_left_code+width_tmp, height_code+height_tmp);
-                            pdf.text(escapeTextforPdf(pro_price[currentRecursion].textContent), margin_left_price+width_tmp, height_price+height_tmp);
+                            pdf.text(escapeTextforPdf(pro_code[currentRecursion].textContent), margin_left_code+width_tmp, height_code);
+                            pdf.text(escapeTextforPdf(pro_price[currentRecursion].textContent), margin_left_price+width_tmp, height_price);
                         }
                     }
 
-                    if (items_rest!=0) {
+                    if (items_rest!=0 & currentRecursion == items_full) {
                         var width_tmp = 0;
                         for (var i_r = 0; i_r < items_rest; i_r++) {
-                            width_tmp += div_width*j_f;
+                            width_tmp += div_width*i_r;
 
                             pdf.text(escapeTextforPdf(pro_name[currentRecursion].textContent), margin_left_name+width_tmp, height_name);
                             svg2pdf(svg[currentRecursion], pdf, {
@@ -232,8 +235,6 @@ $scope.exportData = function(){
 
             recursiveAddHtmlAndSave(currentRecursion, numRecursionsNeeded);
         }
-
-
 
 * html
 <section id="export_barcode" style="width:auto !important; padding-right: 0px !important;padding-left: 0px !important;">
