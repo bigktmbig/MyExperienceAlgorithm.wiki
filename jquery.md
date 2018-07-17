@@ -22,14 +22,18 @@ $(document).on('hidden.bs.modal', function () {
 		$('#image-gallery-image').attr('src', "");
 	});
 
-** scroll call ajax **
+**scroll call ajax**
 var loading = true;
 		$(window).scroll(function(){
 			if(loading==true){
 				if(($(window).scrollTop()+$(window).height())>($('#container_categories').height() + 523)){}
 })
 
-** find and set value by class name **
+**find and set value by class name**
 $('#categories_filter_'+categories[i_jc]+' select.prices').on('change', function (evt) {
 						$(this).parents('.freshspoke-header-section__filter_select').find('input.filter-pri').val(evt.target.selectedOptions[0].value);
 					});
+
+**add/remove loading.gif when it's call ajax**
+1. $(document).find('#categories_slider_'+cate).html('<img id="theImgProduct" src="<?php echo base_url(); ?>images/loader64.gif" style="width:50px;" />');
+2. $(document).find('#theImgProduct').remove();
