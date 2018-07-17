@@ -1,3 +1,15 @@
+**setup nodejs project**
+1.nginx config: 
+server {
+listen 80;
+server_name domain.com;
+location / {
+proxy_pass http://domain.com:3000;
+}
+}
+
+2. run cmd: setenforce 0
+
 Run nodejs app via pm2
 
 ***require: root permission
