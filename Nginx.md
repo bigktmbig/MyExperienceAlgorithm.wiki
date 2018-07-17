@@ -8,7 +8,7 @@ proxy_pass http://domain.com:3000;
 }
 }
 
-2. run cmd: setenforce 0
+2. run cmd: sudo setenforce 0, sudo systemctl restart nginx, , sudo systemctl enable nginx
 
 Run nodejs app via pm2
 
