@@ -35,5 +35,5 @@ $('#categories_filter_'+categories[i_jc]+' select.prices').on('change', function
 					});
 
 **add/remove loading.gif when it's call ajax**
-1. $(document).find('#categories_slider_'+cate).html('<img id="theImgProduct" src="<?php echo base_url(); ?>images/loader64.gif" style="width:50px;" />');
+1. $(document).find('#categories_slider_'+cate).html('<img id="theImgProduct" src="images/loader64.gif" style="width:50px;" />');
 2. $(document).find('#theImgProduct').remove();
