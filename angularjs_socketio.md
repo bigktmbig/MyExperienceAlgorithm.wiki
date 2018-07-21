@@ -117,3 +117,80 @@ $scope.exportData = function(){
                 pdfMake.createPdf(docDefinition).download("barcode.pdf");
             });
         }
+
+
+**handle api async**
+app.get('/api/update_capital_cost_checkout', function(req, res) {
+        Check_out.find(function(err, check_outs) {
+            if (err)
+                res.send(err);
+
+            async.waterfall([
+                function(callback) {
+
+                    var arr_ser_tmp = [];
+                    check_outs.forEach(function(checkout) {
+                        arr_ser_tmp.push({checkout_id: checkout._id, services: checkout.services});
+                    });
+                    callback(null, arr_ser_tmp);
+                },
+                function(checkouts, callback) {
+
+                    Service_store.find(function(errtmp, service_store_tmp) {
+                        if (errtmp)
+                            res.send(errtmp);
+                        callback(null, checkouts, service_store_tmp);
+                    });
+                },
+                function(checkouts, service_store_tmp, callback) {
+
+                    checkouts.forEach(function(checkout_tmp) {
+
+                        async.waterfall([
+                            function(callback) {
+
+                                var arr_ser_store = [];
+                                var total_mua = 0;
+                                var total_chiphi = 0;
+                                checkout_tmp.services.forEach(function(service_store) {
+                                    service_store_tmp.forEach(function(service_st) {
+
+                                        if(service_st.service_id && service_store.service_id == service_st.service_id) {
+                                            total_mua += service_st.price_mua*service_store.qty*1;
+                                            total_chiphi += service_st.price_chiphi*service_store.qty*1;
+                                            arr_ser_store.push({
+                                                root_id: service_st.service_id,
+                                                service_id: service_st._id,
+                                                price_mua: service_st.price_mua,
+                                                price_chiphi: service_st.price_chiphi,
+                                                qty: service_store.qty*1
+                                            });
+                                            return;
+                                        }
+                                    });
+                                });
+                                callback(null, total_mua, total_chiphi, arr_ser_store);
+                            },
+                            function(total_mua, total_chiphi, arr_ser_store, callback) {
+                                Check_out.findOne({
+                                    _id : checkout_tmp.checkout_id
+                                }, function(err, checkout_update) {
+
+                                    checkout_update['total_mua'] = total_mua;
+                                    checkout_update['total_chiphi'] = total_chiphi;
+                                    checkout_update['services_inventory'] = arr_ser_store;
+                                    checkout_update.save(function(error, checkout_save){
+                                    });
+                                });
+                                callback(null, 'done');
+                            }
+                            ], function (err, done) {
+                                callback(null, done);
+                            });
+                    });
+                }
+                ], function (err, result) {
+                    res.json(result);
+                });
+        });
+    });
