@@ -114,120 +114,138 @@ $scope.exportData = function(){
                 pagesplit: false
             };
 
-            const svg = $('#export_barcode').find('svg');
-            const divs = $('#export_barcode').find('.render');
-            const element_col = $('#export_barcode').find('.item-center');
-            const pro_name = $('#export_barcode').find('.pro-name');
-            const pro_code = $('#export_barcode').find('.pro-code');
-            const pro_price = $('#export_barcode').find('.pro-price');
+            const productDivs = $('#export_barcode').find('.products');
+            const totalProduct = productDivs.length;
+            for (let countProduct = 0; countProduct <= totalProduct; countProduct++) {
 
-            var qty_col = element_col.length;
-            var currentRecursion = -1;
-            const page_height = $scope.barcode_size?(1*$scope.barcode_size.height):22;                                                                                                                                                            
-            const page_width = $scope.barcode_size?(1*$scope.barcode_type*$scope.barcode_size.width):35;
-            const div_width = $scope.barcode_size?(1*$scope.barcode_size.width):35;
-
-            var numRecursionsNeeded = divs.length;
-            const page_bt = $scope.barcode_type;
-            const per_tmp = $scope.barcode_size.fontSize*3.779528/2;
-            const add_tmp = $scope.barcode_size.fontSize*4/3;
-            const font_tmp = $scope.barcode_size.fontSize*3.779528;
-
-            function isASCII(text, extended) {
-                return (extended ? /^[\x00-\xFF]$/ : /^[\x00-\x7F]$/).test(text);
-            }
-
-            function escapeTextforPdf(text) {
-                text = text.toUpperCase();
-                for(var i=0;i<text.length;++i) {
-                    if(!isASCII(text[i], true)) {
-                        text = text.replace(RegExp(text[i], "g"), text[i].normalize('NFD').replace(/[\u0300-\u036f]/g, ""));
-                    }
-                }
-                return text;
-            }
-
-            function recursiveAddHtmlAndSave(currentRecursion, totalRecursions){
-                currentRecursion++;
-                if(currentRecursion==totalRecursions){
+                if(countProduct == totalProduct) {
                     pdf.save(pdfName);
-                }else{
+                }else {
+                    const renderDivs = productDivs.eq(countProduct).find('.render');
+                    const itemDivs = productDivs.eq(countProduct).find('.item-center');
+                    const svg = productDivs.eq(countProduct).find('svg');
+                    const pro_name = productDivs.eq(countProduct).find('.pro-name');
+                    const pro_code = productDivs.eq(countProduct).find('.pro-code');
+                    const pro_price = productDivs.eq(countProduct).find('.pro-price');
 
-                    pdf.addPage(page_width,page_height);
-                    pdf.setFontSize(font_tmp);
+                    var qty_col = itemDivs.length;
+                    var currentRecursion = -1;
+                    const page_height = $scope.barcode_size?(1*$scope.barcode_size.height):22;                                                                                                                                                            
+                    const page_width = $scope.barcode_size?(1*$scope.barcode_type*$scope.barcode_size.width):35;
+                    const div_width = $scope.barcode_size?(1*$scope.barcode_size.width):35;
 
-                    var tmp_padding = (page_height - (pro_name[currentRecursion].clientHeight+svg[currentRecursion].clientHeight+pro_code[currentRecursion].clientHeight+pro_price[currentRecursion].clientHeight))/7;
-                    var padding_spacing = tmp_padding;
-                    var padding_top = 2*tmp_padding<2?2:tmp_padding;
+                    var numRecursionsNeeded = renderDivs.length;
+                    const page_bt = $scope.barcode_type;
+                    const per_tmp = $scope.barcode_size.fontSize*3.779528/2;
+                    const add_tmp = $scope.barcode_size.fontSize*4/3;
+                    const font_tmp = $scope.barcode_size.fontSize*3.779528;
 
-                    var margin_left_name = (div_width-(pdf.getStringUnitWidth(pro_name[currentRecursion].textContent)*per_tmp))/2;
-                    var margin_left_bc = (div_width-svg[currentRecursion].clientWidth)/2;
-                    var margin_left_code = (div_width-(pdf.getStringUnitWidth(pro_code[currentRecursion].textContent)*per_tmp))/2+add_tmp;
-                    var margin_left_price = (div_width-(pdf.getStringUnitWidth(pro_price[currentRecursion].textContent)*per_tmp))/2+add_tmp;
-
-                    var height_name = padding_top+pro_name[currentRecursion].clientHeight;
-                    var height_bc = height_name+padding_spacing;
-                    var height_code = height_bc+svg[currentRecursion].clientHeight+pro_code[currentRecursion].clientHeight+padding_spacing;
-                    var height_price = height_code+pro_price[currentRecursion].clientHeight+padding_spacing;
-
-                    if(margin_left_name<0) {
-                        margin_left_name = add_tmp;
+                    function isASCII(text, extended) {
+                        return (extended ? /^[\x00-\xFF]$/ : /^[\x00-\x7F]$/).test(text);
                     }
 
-                    var items_full = parseInt(qty_col/page_bt*1);
-                    var items_rest = parseInt(qty_col-(page_bt*items_full));
+                    function escapeTextforPdf(text) {
+                        text = text.toUpperCase();
+                        for(var i=0;i<text.length;++i) {
+                            if(!isASCII(text[i], true)) {
+                                text = text.replace(RegExp(text[i], "g"), text[i].normalize('NFD').replace(/[\u0300-\u036f]/g, ""));
+                            }
+                        }
+                        return text;
+                    }
 
-                    if(currentRecursion < items_full){
-                        var height_tmp = page_height*(currentRecursion-1);
-                        var width_tmp = 0;
+                    function recursiveAddHtmlAndSave(currentRecursion, totalRecursions){
+                        currentRecursion++;
+                        if(currentRecursion==totalRecursions){
+                            console.log(123);
+                        }else{
 
-                        for (var j_f = 0; j_f < page_bt*1; j_f++) {
-                            width_tmp = div_width*j_f;
+                            pdf.addPage(page_width,page_height);
+                            pdf.setFontSize(font_tmp);
 
-                            pdf.text(escapeTextforPdf(pro_name[currentRecursion].textContent), margin_left_name+width_tmp, height_name);
-                            svg2pdf(svg[currentRecursion], pdf, {
-                                xOffset: margin_left_bc+width_tmp,
-                                yOffset: height_bc,
-                                width: svg[0].clientWidth,
-                                height: svg[0].clientHeight,
-                                scale: 1
-                            });
+                            var tmp_padding = (page_height - (pro_name[currentRecursion].clientHeight+svg[currentRecursion].clientHeight+pro_code[currentRecursion].clientHeight+pro_price[currentRecursion].clientHeight))/7;
+                            var padding_spacing = tmp_padding;
+                            var padding_top = 2*tmp_padding<2?2:tmp_padding;
 
-                            pdf.text(escapeTextforPdf(pro_code[currentRecursion].textContent), margin_left_code+width_tmp, height_code);
-                            pdf.text(escapeTextforPdf(pro_price[currentRecursion].textContent), margin_left_price+width_tmp, height_price);
+                            var margin_left_name = (div_width-(pdf.getStringUnitWidth(pro_name[currentRecursion].textContent)*per_tmp))/2;
+                            var margin_left_bc = (div_width-svg[currentRecursion].clientWidth)/2;
+                            var margin_left_code = (div_width-(pdf.getStringUnitWidth(pro_code[currentRecursion].textContent)*per_tmp))/2+add_tmp;
+                            var margin_left_price = (div_width-(pdf.getStringUnitWidth(pro_price[currentRecursion].textContent)*per_tmp))/2+add_tmp;
+
+                            var height_name = padding_top+pro_name[currentRecursion].clientHeight;
+                            var height_bc = height_name+padding_spacing;
+                            var height_code = height_bc+svg[currentRecursion].clientHeight+pro_code[currentRecursion].clientHeight+padding_spacing;
+                            var height_price = height_code+pro_price[currentRecursion].clientHeight+padding_spacing;
+
+                            if(margin_left_name<0) {
+                                margin_left_name = add_tmp;
+                            }
+
+                            var items_full = parseInt(qty_col/page_bt*1);
+                            var items_rest = parseInt(qty_col-(page_bt*items_full));
+
+                            if(currentRecursion < items_full){
+                                var height_tmp = page_height*(currentRecursion-1);
+                                var width_tmp = 0;
+
+                                for (var j_f = 0; j_f < page_bt*1; j_f++) {
+                                    width_tmp = div_width*j_f;
+
+                                    pdf.text(escapeTextforPdf(pro_name[currentRecursion].textContent), margin_left_name+width_tmp, height_name);
+                                    svg2pdf(svg[currentRecursion], pdf, {
+                                        xOffset: margin_left_bc+width_tmp,
+                                        yOffset: height_bc,
+                                        width: svg[0].clientWidth,
+                                        height: svg[0].clientHeight,
+                                        scale: 1
+                                    });
+
+                                    pdf.text(escapeTextforPdf(pro_code[currentRecursion].textContent), margin_left_code+width_tmp, height_code);
+                                    pdf.text(escapeTextforPdf(pro_price[currentRecursion].textContent), margin_left_price+width_tmp, height_price);
+                                }
+                            }
+
+                            if (items_rest!=0 && currentRecursion == items_full) {
+                                var width_tmp = 0;
+                                for (var i_r = 0; i_r < items_rest; i_r++) {
+                                    width_tmp = div_width*i_r;
+
+                                    pdf.text(escapeTextforPdf(pro_name[currentRecursion].textContent), margin_left_name+width_tmp, height_name);
+                                    svg2pdf(svg[currentRecursion], pdf, {
+                                        xOffset: margin_left_bc+width_tmp,
+                                        yOffset: height_bc,
+                                        width: svg[0].clientWidth,
+                                        height: svg[0].clientHeight,
+                                        scale: 1
+                                    });
+
+                                    pdf.text(escapeTextforPdf(pro_code[currentRecursion].textContent), margin_left_code+width_tmp, height_code);
+                                    pdf.text(escapeTextforPdf(pro_price[currentRecursion].textContent), margin_left_price+width_tmp, height_price);
+                                }
+                            } 
+                            recursiveAddHtmlAndSave(currentRecursion, totalRecursions);
                         }
                     }
 
-                    if (items_rest!=0 & currentRecursion == items_full) {
-                        var width_tmp = 0;
-                        for (var i_r = 0; i_r < items_rest; i_r++) {
-                            width_tmp = div_width*i_r;
-
-                            pdf.text(escapeTextforPdf(pro_name[currentRecursion].textContent), margin_left_name+width_tmp, height_name);
-                            svg2pdf(svg[currentRecursion], pdf, {
-                                xOffset: margin_left_bc+width_tmp,
-                                yOffset: height_bc,
-                                width: svg[0].clientWidth,
-                                height: svg[0].clientHeight,
-                                scale: 1
-                            });
-
-                            pdf.text(escapeTextforPdf(pro_code[currentRecursion].textContent), margin_left_code+width_tmp, height_code);
-                            pdf.text(escapeTextforPdf(pro_price[currentRecursion].textContent), margin_left_price+width_tmp, height_price);
-                        }
-                    } 
-                    recursiveAddHtmlAndSave(currentRecursion, totalRecursions);
-                }
-            }
-
-            recursiveAddHtmlAndSave(currentRecursion, numRecursionsNeeded);
+                    recursiveAddHtmlAndSave(currentRecursion, numRecursionsNeeded);
+                }/*end if check count product*/
+            }/*end for product*/
         }
 * html
-<section id="export_barcode" style="width:auto !important; padding-right: 0px !important;padding-left: 0px !important;">
-                <div ng-repeat="service_tmp in arr_print_bc">
+<div style="background: #FFF ; padding: 15px">
+    <div class="row">
+        <div class="col-md-12">
+            <a class="pull-right btn btn-ser-search" data-ng-click="exportData()">
+                <img src="img/icon/icon-file.png">
+                Xuất File In
+            </a>
+        </div>
+        <div  class="col-md-12">
+            <section id="export_barcode" style="width:auto !important; padding-right: 0px !important;padding-left: 0px !important;">
+                <div ng-repeat="service_tmp in arr_print_bc" class="products">
                     <div ng-repeat="row in service_tmp.arr_row" class="render">
-                        <div class="title-center" style="font-size:{{barcode_size.fontSize}}px;width:{{barcode_type*barcode_size.width}}mm;height:{{barcode_size.height}}mm;">
-                            <div  ng-repeat="column in row" class="item-center">
+                        <div class="title-center" style="font-size:{{barcode_size.fontSize}}px;width:{{row.length*barcode_size.width}}mm;height:{{barcode_size.height}}mm;">
+                            <div ng-repeat="column in row" class="item-center">
                                 <div class="pro-name">{{service_tmp.name}}</div>
                                 <angular-barcode ng-model="service_tmp.code" bc-options="bc_opt" bc-class="barcode" bc-type="svg"></angular-barcode>
                                 <div class="pro-code">{{service_tmp.code}}</div>
@@ -237,6 +255,10 @@ $scope.exportData = function(){
                     </div>
                 </div>
             </section>
+        </div>
+        <div class="clr"></div>
+    </div>
+</div>
 
 * js add list all
 $scope.add_list_all = function (bs, bt) {
