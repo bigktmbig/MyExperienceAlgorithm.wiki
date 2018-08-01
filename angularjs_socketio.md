@@ -194,3 +194,64 @@ app.get('/api/update_capital_cost_checkout', function(req, res) {
                 });
         });
     });
+
+=================================================
+**arr with count in every object=>order by arr follow a number**
+$scope.print_barcode = function (bt) {
+            $scope.arr_print_bc = [];
+
+            var services = $scope.arr_print_services;
+            var length = services?services.length:0;
+            var barcodeType = bt*1;
+            var print_idx = 0;
+            var tmp_idx = 0;
+
+            $scope.arr_print_bc[print_idx] = [];
+
+            for (let i = 0; i < length; i++) {
+                if (services[i].checked == true) {
+                    var service_qty = services[i]?services[i].qty_pr*1:0;
+
+                    for (let i_f = tmp_idx; i_f <= service_qty; i_f++) {
+
+                        if(i_f==service_qty) {
+                            tmp_idx = 0;
+                            break;
+                        }else {
+                            if($scope.arr_print_bc[print_idx].length==barcodeType) {
+                                ++print_idx;
+                                $scope.arr_print_bc[print_idx] = [];
+                            }
+                            $scope.arr_print_bc[print_idx].push({
+                                name: services[i].name,
+                                price: services[i].price,
+                                code: services[i].code
+                            });
+                        }
+
+
+                    }
+                }
+            }
+            $ngBootbox.customDialog({
+                scope : $scope,
+                backdrop: true,
+                className: 'barcode-pop rp-pop',
+                templateUrl: 'tpl/custom/barcode/print_barcode.html',
+                title: "In Mã Vạch",
+                onEscape: function() {
+                    $ngBootbox.hideAll();
+                }
+            });
+
+            $ngBootbox.customDialog({
+                scope : $scope,
+                backdrop: true,
+                className: 'preview-pop rp-pop',
+                templateUrl: 'tpl/custom/barcode/preview_barcode.html',
+                title: "In Mã Vạch",
+                onEscape: function() {
+                    $ngBootbox.hideAll();
+                }
+            });
+        }
