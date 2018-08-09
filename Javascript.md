@@ -20,3 +20,5 @@
       `return e.indexOf(i) < 0;`
     `});`
 `};`
+
+* clossure: A Closure is a function defined within another scope that has access to all the variables within the outer scope. A Closure allows us a free environment for the outer function to access the inner functions and inner variables without any scope restrictions.
