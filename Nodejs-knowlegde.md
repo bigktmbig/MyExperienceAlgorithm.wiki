@@ -11,3 +11,7 @@
 * Race conditions (Tình huống tương tranh). Là trường hợp thường xảy ra bên trong critical section. Khi có hai hay nhiều Thread cùng chia sẻ dữ liệu, hay đơn giản là cùng đọc và ghi vào một vùng dữ liệu. Khi đó vấn đề xảy ra là: Kết quả của việc thực thi multiple threads có thể thay đổi phụ thuộc vào thứ tự thực thi các thread.
 
 * Gulp là một công cụ giúp bạn tự động hóa nhiều task (nhiệm vụ) trong quá trình phát triển web. Nó thường được sử dụng để làm các tác vụ front end như: Tạo ra một web server, reload trình duyệt một cách tự động bất cứ khi nào một file được lưu, tối ưu hóa các tài nguyên như CSS, JavaScript và hình ảnh, biên dịch Sass thành CSS, ...
+
+* REST là từ viết tắt của Representational State Transfer, là kiến trúc tiêu chuẩn web và Giao thức HTTP.
+
+* RESTful sử dụng các yêu cầu HTTP để thực hiện bốn hoạt động được gọi là CRUD (C: Create, R: Read, U: Update, và D: Delete).
