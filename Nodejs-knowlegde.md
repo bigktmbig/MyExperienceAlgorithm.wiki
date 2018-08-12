@@ -15,3 +15,9 @@
 * REST là từ viết tắt của Representational State Transfer, là kiến trúc tiêu chuẩn web và Giao thức HTTP.
 
 * RESTful sử dụng các yêu cầu HTTP để thực hiện bốn hoạt động được gọi là CRUD (C: Create, R: Read, U: Update, và D: Delete).
+
+* Async / Await : trả về Promise, ex: async function getJSONAsync() { let json = await axios.get('./example.json'); return json; }
+
+* callback: nested function, ex: function test(data, cb){return cb(data);} test(data, function(data){console.log(data);});
+
+* Promise: return then() functiom, ex: function getJSON() {return new Promise( function(resolve) {axios.get('./example.json').then( function(json) {resolve(json);});});}
