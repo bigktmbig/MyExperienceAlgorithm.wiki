@@ -15,3 +15,8 @@
        2. #TMP_CHILD: set column isParent = 0
        3. Join 2 bảng lại với nhau và sort, ta insert vào bảng tạm #TMP_DATA
     2. Xử lý trên controller
+* Tránh convert ngầm (implicit) where item.id = '1' trong khi item.id kiểu integer mà so sánh với string.
+    1. dùng hàm chuyển đổi như: CAST, CONVERT.
+* Lệnh Delete và Truncate:
+    1. Delete xóa theo điều kiện
+    2. Truncate xóa toàn bộ record
