@@ -20,3 +20,4 @@
 * Lệnh Delete và Truncate:
     1. Delete xóa theo điều kiện
     2. Truncate xóa toàn bộ record
+* Default value: string-> space(0), int->0, date-> SYSDATETIME().
