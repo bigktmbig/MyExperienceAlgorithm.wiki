@@ -19,5 +19,25 @@ Friend.findOneAndUpdate(
 )
 
 * update a field in array of item
-Friend.update({"_id": 1, "items.id": "2"}, 
-{$set: {"items.$.name": "yourValue","items.$.value": "yourvalue"}})
+
+   1. Service.update({'_id': req.params.service_id, 'shop._id': req.body.shop_id}, {$set: {"items.$.name": "yourValue","items.$.value": "yourvalue"}})
+   2. ParkingPlace.findOneAndUpdate({
+            '_id': req.params.service_id,
+            'branch_list': {
+                $elemMatch: {
+                    'shop_id': req.body.shop_id
+                }
+            }
+        }, {
+            $set: {
+                'branch_list.$.qty': req.body.value
+            }
+        }, {
+            new: true
+        }, function (err, service) {
+            if (err) {
+                res.json(err);
+            } else {
+                res.json(service);
+            }
+        });
