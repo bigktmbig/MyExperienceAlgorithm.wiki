@@ -41,3 +41,24 @@ Friend.findOneAndUpdate(
                 res.json(service);
             }
         });
+     3.update multi
+    Model.update({
+        _id : { $in : ids}
+    }, {
+        $set: {deletion_indicator: constants.N}
+    }, {
+        multi : true
+    }, function(err, result) {
+        if (err) {
+            console.log(err);
+        } else {
+            console.log(result);
+        }
+    });
+    4. forEach
+       Device.find(function(err, devices) {
+  devices.forEach(function(device) {
+    device.cid = '';
+    device.save();
+  });
+});
