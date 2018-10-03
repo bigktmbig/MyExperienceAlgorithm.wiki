@@ -4,6 +4,10 @@ Post.find({}).sort([['date', -1]]).exec(function(err, docs) { ... });
 Post.find({}).sort({test: 1}).exec(function(err, docs) { ... });
 Post.find({}, null, {sort: {date: 1}}, function(err, docs) { ... });
 
+* save not working, let follow me:
+  item.markModified('shop_list');
+  item.save(function(err, data){});
+
 * push a field array in item
 var objFriends = { fname:"fname",lname:"lname",surname:"surname" };
 Friend.findOneAndUpdate(
