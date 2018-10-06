@@ -28,6 +28,7 @@
 * db.pbses.update({}, {$rename: {"total": "total_all"}}, false, true);
 * db.pbses.find().snapshot().forEach( function (x) { x.services.price_si_usd = x.services.price; delete x.services.price; db.pbses.save(x); });
 * db.pbsses.find({ 'services.0.price': { $exists: 1 } }).snapshot().forEach(function(item){for(i = 0; i != item.services.length; ++i){item.services[i].price_si_usd = item.services[i].price;delete item.services[i].price;}db.pbsses.update({_id: item._id}, item);});
+* find follow codition: db.collection.find( { qty: { $gt: 4 } } )
 
 * Datatype in mongodb:
 * `String − This is the most commonly used datatype to store the data. String in MongoDB must be UTF-8 valid.`
