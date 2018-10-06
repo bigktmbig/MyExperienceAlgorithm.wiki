@@ -61,8 +61,25 @@ Friend.findOneAndUpdate(
     });
     4. forEach
        Device.find(function(err, devices) {
-  devices.forEach(function(device) {
-    device.cid = '';
-    device.save();
-  });
-});
+            devices.forEach(function(device) {
+                 device.cid = '';
+                 device.save();
+            });
+       });
+    5. 
+       Service_store.findOne({_id: req.body.service_store.id}, function(error, ser_get){
+            var set = {};
+
+            if(ser_get)
+                set['qty_inventory'] = ser_get.qty_inventory*1 + req.body.service_store.qty_inventory*1;
+            
+            Service_store.findOneAndUpdate({ _id: req.body.service_store.id },
+                {$set: set},
+                function(error, service_store){
+                    if(error){
+                        res.json(error);
+                    }else{
+                        res.json(service_store);
+                    }
+                });
+        });
