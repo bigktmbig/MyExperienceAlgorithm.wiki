@@ -83,3 +83,6 @@ Friend.findOneAndUpdate(
                     }
                 });
         });
+
+    6. find multi condition:
+        Store.find({$or:[{region: "NA"},{sector:"Some Sector"}]}, function (err, stores) {})
