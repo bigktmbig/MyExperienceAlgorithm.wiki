@@ -1,3 +1,45 @@
+
+DROP TABLE [dbo].[AssessmentBatch]
+GO
+/****** Object:  Table [dbo].[AssessmentBatch]    Script Date: 2017/10/08 9:07:06 *****
+--*  更新日/create date			:	2018/10/08                  
+--*　更新者/creater				:	TriVH - ANS848
+*/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+SET ANSI_PADDING ON
+GO
+
+CREATE TABLE [dbo].[AssessmentBatch](
+	[batch_id] [int] NOT NULL,
+	[batch_nm] [nvarchar](200) NOT NULL,
+	[batch_from] [date] NOT NULL,
+	[batch_to] [date] NOT NULL,
+	[batch_unit] [int] NOT NULL,
+	[created_at] [datetime2](7) NULL,
+	[created_by] [nvarchar](10) NULL,
+	[updated_at] [datetime2](7) NULL,
+	[updated_by] [nvarchar](10) NULL,
+	[deleted_at] [datetime2](7) NULL,
+	[deleted_by] [nvarchar](10) NULL,
+	[deleted_flag] [bit] NOT NULL,
+ CONSTRAINT [PK_Assessment] PRIMARY KEY CLUSTERED 
+(
+	[batch_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+GO
+
+SET ANSI_PADDING OFF
+GO
+
+
+==========================
 ** Lưu ý: mọi thao tác phải xử lý dưới DB và Client rồi mới đến Controller(giảm tải cho server).
 * Dùng "Group by" thay thế "Distinct"
 * Dùng ">< =" thay thế "between, and"
