@@ -86,3 +86,10 @@ Friend.findOneAndUpdate(
 
     6. find multi condition:
         Store.find({region: "NA",sector:"Some Sector"}, function (err, stores) {})
+* increasing attribute up to number
+    Model.findOneAndUpdate({ _id: res._id }, { $inc: { views: 1 } }, {new: true },function(err, response) {
+         if (err) {
+            callback(err);
+         } else {
+            callback(response);
+         }
