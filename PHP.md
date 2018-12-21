@@ -17,4 +17,23 @@ $grouped = array_group_by($data, function($i){  return $i[0]; });
 foreach ( $array as $value ) {
     $group[$value['id']][] = $value;
 }
-===========================================
+===========================================2018/12/21
+1. return current date to end date of month
+public function getListDays($sStartDate, $sEndDate){ 
+        $sStartDate   = date("Y/m/d", strtotime($sStartDate));  
+        $sEndDate     = date("Y/m/d", strtotime($sEndDate));  
+        
+        $aDays[]      = $sStartDate;  
+        $sCurrentDate = $sStartDate;  
+
+        // While the current date is less than the end date  
+        while($sCurrentDate < $sEndDate){  
+            // Add a day to the current date  
+            $sCurrentDate = date("Y/m/d", strtotime("+1 day", strtotime($sCurrentDate)));  
+
+            // Add this new day to the aDays array  
+            $aDays[] = $sCurrentDate;  
+        }  
+
+        return $aDays;  
+   }  
