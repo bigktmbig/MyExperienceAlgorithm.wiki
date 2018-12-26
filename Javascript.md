@@ -206,3 +206,35 @@ function getDateBookingRoomMobile(paramYear, paramMonth, paramDate, nameClass, t
         console.log('getDateBookingRoomMobile: ' + e);
     }
 }
+
+==========================================2018/12/26 set height for slick slide
+/**
+ * set height for slide
+ *
+ * @author      :   TriVH - 2018/12/20 - create
+ * @author      :
+ * @param       :   {string}    screen           'mb-contact'                       - screen class
+ * @return      :   null
+ * @access      :   public
+ * @see         :   init
+ */
+function setHeightScreenAgain(screen = '') {
+    try {
+        var heightScreen    = $(window).outerHeight();
+        var heightSlide     = $('.slick-current .' + screen).outerHeight(true) + 90;
+        
+        if (heightScreen < heightSlide) {
+            $(document).find('.slick-list.draggable').height(heightSlide - 90);
+        } else {
+            if (heightScreen > (heightSlide + 30 + 60)) {//30: margin-bottom of #mb-slide, 60: menu bottom
+                $(document).find('.slick-list.draggable').height(heightScreen - 90 - 30 - 60);// 90: header, 30: margin-bottom of #mb-slide, 60: menu bottom
+            } else {
+                $(document).find('.slick-list.draggable').height(heightScreen - 90 + 30);// 90: header, 30: disparity of margin bottom and menu bottom (60 - 30)
+            }
+            
+        }
+    } catch(e) {
+        alert('setHeightScreenAgain: ' + e);
+    }
+}
+
