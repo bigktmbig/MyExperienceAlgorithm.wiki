@@ -27,4 +27,182 @@ function scrollToDiv(data) {
     $("html, body").delay(300).animate({
         scrollTop: $('.bokrm-wrap-item[data-date="' + data + '"]').offset().top 
     }, 1500);
+=================================2018/12/26: create calendar
+/**
+ * create Calendar Booking Room Mobile
+ *
+ * @author      :   TriVH - 2018/12.21 - create
+ * @author      :
+ * @return      :   null
+ * @access      :   public
+ * @see         :   init
+ */ 
+function createCalendarBookingRoomMobile(paramYear, paramMonth, paramDate, action, table) {
+    try {
+        //-------------------------------------------------------//
+        // SET TABLE => to create 
+        var table = typeof table !== "undefined" ? table : 'tbl-bokrm-top';
+
+        //-------------------------------------------------------//
+        // GET DATE NOW => check date current
+        var date          = new Date();
+        var thisYear      = date.getFullYear();
+        var thisMonth     = date.getMonth()+1;
+        var thisDate      = date.getDate();
+        
+        //-------------------------------------------------------//
+        // GET DATE TO REFER
+        var getDateMobile = getDateBookingRoomMobile(paramYear, paramMonth, paramDate, 'td-bokrm', table);
+        
+        //-------------------------------------------------------//
+        // SET DATE STATUS
+        var getYear       = getDateMobile.getYear;
+        var getMonth      = getDateMobile.getMonth.toString().length == 1 ? '0'+getDateMobile.getMonth.toString() : getDateMobile.getMonth;
+        var getDate       = getDateMobile.getDate;
+        
+        var element = $('#view-mobile .mb-calendar #bokrm_top_calendar .' + table);
+        
+        // focus date
+        var numberRow        = getDateMobile.dataDate.length;
+        
+        // remove backgound chosen
+        element.find('.' + table + ' tbody tr td').removeClass('date-chosen');
+
+        // render
+        element.each(function(k, h) {
+            var _this        = $(this);
+            _this.find('tbody tr').each(function(i, e) {
+                if (i < numberRow) {
+                    $(e).find('td').each(function(j, td){
+                        // set text color for date of other month
+                        if(getDateMobile.dataDate[i][j][4]) {
+                            $(td).addClass('other-month');
+                        }
+                        // set disabled for date of other month in the past and less than current date, sunday, saturday
+                        if(getDateMobile.dataDate[i][j][5]) {
+                            $(td).addClass('disabled-date');
+                        }
+                        //set date choose for curent date
+                        if(getDateMobile.dataDate[i][j][6]) {
+                            $(td).addClass('date-choose');
+                        }
+                        $(td).text(getDateMobile.dataDate[i][j][2]);
+
+                        // add prefix 0 before what the dates less than 10
+                        if(getDateMobile.dataDate[i][j][1] < 10) {
+                            getDateMobile.dataDate[i][j][1] = '0' + getDateMobile.dataDate[i][j][1];
+                        } 
+                        if(getDateMobile.dataDate[i][j][2] < 10) {
+                            getDateMobile.dataDate[i][j][2] = '0' + getDateMobile.dataDate[i][j][2];
+                        }
+                        $(td).attr('data-display-date', getDateMobile.dataDate[i][j][0] + '/' + getDateMobile.dataDate[i][j][1] + '/' + getDateMobile.dataDate[i][j][2]);
+                    });
+                }
+            });
+        });
+        setHeightScreenAgain('mb-calendar');
+    } catch(e) {
+        console.log('createCalendarBookingRoomMobile: ' + e);
+    }
+}
+/**
+ * create Calendar Html Booking Room Mobile
+ *
+ * @author      :   TriVH - 2018/12.21 - create
+ * @author      :
+ * @return      :   null
+ * @access      :   public
+ * @see         :   init
+ */ 
+function createCalendarHtmlBookingRoom(row, nameClass, table) {
+    try {
+        var html = '';
+        var calendarHtml = "<tr>\
+                            <td class='"+nameClass+"'></td>\
+                            <td class='"+nameClass+"'></td>\
+                            <td class='"+nameClass+"'></td>\
+                            <td class='"+nameClass+"'></td>\
+                            <td class='"+nameClass+"'></td>\
+                            <td class='"+nameClass+"'></td>\
+                            <td class='"+nameClass+"'></td>\
+                        </tr>";
+        for (var i = 0; i < row; i++) {
+            html += calendarHtml;
+        }
+
+        $('.'+table+' tbody').append(html);
+    } catch(e) {
+        console.log('createCalendarHtmlBookingRoom: ' + e);
+    }
+}
+/**
+ * get date Booking Room Mobile
+ *
+ * @author      :   TriVH - 2018/12/21 - create
+ * @author      :
+ * @return      :   null
+ * @access      :   public
+ * @see         :   init
+ */ 
+function getDateBookingRoomMobile(paramYear, paramMonth, paramDate, nameClass, table) {
+    try {
+        var array1Date         = [];
+        var totalDate          = 0;
+        var numberRow          = 0;
+        var startDate          = 0;
+        var array2Date         = [];
+        
+        var date               = new Date();
+            date               = new Date(date.setFullYear(paramYear, paramMonth, paramDate));
+        var getYear            = date.getFullYear();
+        var getMonth           = date.getMonth();
+        var getDate            = date.getDate();
+        var getTime            = date.getTime();
+        
+        var firstDayOfMonth    = date.setDate(1);
+        var positionFirstDay   = new Date(firstDayOfMonth).getDay();
+        
+        var lastDayOfMonth     = new Date(getYear, getMonth + 1, 0).getDate();
+        var positionLastDay    = new Date(getYear, getMonth + 1, 0).getDay();
+        
+        var newFirstDayOfMonth = new Date(firstDayOfMonth);
+        
+        basicStartDate         = newFirstDayOfMonth.setDate(newFirstDayOfMonth.getDate() - newFirstDayOfMonth.getDay());
+        
+        totalDate              = positionFirstDay + lastDayOfMonth + (6 - positionLastDay);
+        numberRow              = totalDate/7;
+
+        // create html
+        $('.'+table+' tbody').empty();
+        createCalendarHtmlBookingRoom(numberRow, nameClass, table);
+
+        for(var i = 0; i < totalDate; i++) {
+            newStartDate = new Date(basicStartDate).setDate(new Date(basicStartDate).getDate() + i);
+
+            var tmpNewStartDate = new Date(newStartDate);
+
+            array1Date.push([   
+                                tmpNewStartDate.getFullYear(),
+                                tmpNewStartDate.getMonth() + 1,
+                                tmpNewStartDate.getDate(),
+                                tmpNewStartDate.getDay(),
+                                tmpNewStartDate.getMonth() != getMonth ? 1 : 0,
+                                (tmpNewStartDate.getTime() < getTime) ? 1 : 0,
+                                (getDate == tmpNewStartDate.getDate() && tmpNewStartDate.getMonth() == getMonth) ? 1 : 0,
+                            ]);
+        }
+
+        for(var j = 0; j < numberRow; j++) {
+            array2Date.push(array1Date.slice(j*7, j*7 + 7));
+        }
+
+        return {
+                dataDate: array2Date,
+                getYear: getYear,
+                getMonth: getMonth+1,
+                getDate: getDate
+            };
+    } catch(e) {
+        console.log('getDateBookingRoomMobile: ' + e);
+    }
 }
