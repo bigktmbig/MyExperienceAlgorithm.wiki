@@ -28,15 +28,7 @@ function scrollToDiv(data) {
         scrollTop: $('.bokrm-wrap-item[data-date="' + data + '"]').offset().top 
     }, 1500);
 =================================2018/12/26: create calendar
-/**
- * create Calendar Booking Room Mobile
- *
- * @author      :   TriVH - 2018/12.21 - create
- * @author      :
- * @return      :   null
- * @access      :   public
- * @see         :   init
- */ 
+
 function createCalendarBookingRoomMobile(paramYear, paramMonth, paramDate, action, table) {
     try {
         //-------------------------------------------------------//
@@ -105,15 +97,7 @@ function createCalendarBookingRoomMobile(paramYear, paramMonth, paramDate, actio
         console.log('createCalendarBookingRoomMobile: ' + e);
     }
 }
-/**
- * create Calendar Html Booking Room Mobile
- *
- * @author      :   TriVH - 2018/12.21 - create
- * @author      :
- * @return      :   null
- * @access      :   public
- * @see         :   init
- */ 
+ 
 function createCalendarHtmlBookingRoom(row, nameClass, table) {
     try {
         var html = '';
@@ -135,15 +119,7 @@ function createCalendarHtmlBookingRoom(row, nameClass, table) {
         console.log('createCalendarHtmlBookingRoom: ' + e);
     }
 }
-/**
- * get date Booking Room Mobile
- *
- * @author      :   TriVH - 2018/12/21 - create
- * @author      :
- * @return      :   null
- * @access      :   public
- * @see         :   init
- */ 
+
 function getDateBookingRoomMobile(paramYear, paramMonth, paramDate, nameClass, table) {
     try {
         var array1Date         = [];
@@ -211,9 +187,9 @@ function getDateBookingRoomMobile(paramYear, paramMonth, paramDate, nameClass, t
 /**
  * set height for slide
  *
- * @author      :   TriVH - 2018/12/20 - create
+ * @author      :   
  * @author      :
- * @param       :   {string}    screen           'mb-contact'                       - screen class
+ * @param       :   {string}    
  * @return      :   null
  * @access      :   public
  * @see         :   init
