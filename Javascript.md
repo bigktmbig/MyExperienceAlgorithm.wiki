@@ -1,3 +1,4 @@
+* endDate.toLocaleDateString('ja-JP'); //2018/12/15
 * new Date for timestamp: `new Date(+Milliseconds);` or `new Date(parseInt(Milliseconds,10));`
 * new Date([number time]*1).toISOString()
 * get array unique element from a given array:
