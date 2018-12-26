@@ -37,3 +37,7 @@ public function getListDays($sStartDate, $sEndDate){
 
         return $aDays;  
    }  
+
+=============================================2018/12/26 strtotime
+$tmpDate = str_replace('/', '-', $datetime);
+        $delta   = strtotime('now') - strtotime($tmpDate);
