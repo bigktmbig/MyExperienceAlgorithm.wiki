@@ -1,3 +1,43 @@
+
+========================================2018/12/27 colorbox
+1. js: 
+fixed: true, 
+        onOpen: function() {
+            if (is_IOS) {
+                var ycoord = $(window).scrollTop(); 
+                $('#colorbox').data('ycoord',ycoord); 
+                ycoord = ycoord * -1; 
+                $('body').css('position','fixed').css('left','0px').css('right','0px').css('top',ycoord + 'px'); 
+            }
+        },
+		onComplete : function() {
+
+            if (is_IOS) {
+                widthWindow = $(window).width();
+                widthColorBox = $('#colorbox').width();
+                $('#colorbox').css('left', (widthWindow-widthColorBox)/2);
+                // $('#colorbox').css('overflow', 'visible');
+            }else {
+                $('#colorbox-width').val(width);
+                $('#colorbox-height').val(height);
+            }
+		},
+		onClosed : function() {
+            if (is_IOS) {
+                $('body').css('position','').css('left','auto').css('right','auto').css('top','auto'); 
+                $(window).scrollTop($('#colorbox').data('ycoord')); 
+            }
+			if (callback) {
+				callback();
+			}
+		}
+
+2. css:
+html,body{
+    -webkit-overflow-scrolling : touch !important;
+    height: 100% !important;
+}
+================================================
 **add custom method validation**
 `$(document).ready(function () {`
     `$.validator.addMethod("regex", function(value, element, regexpr) {          `
