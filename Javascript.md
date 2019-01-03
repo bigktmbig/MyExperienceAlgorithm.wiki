@@ -214,4 +214,48 @@ function setHeightScreenAgain(screen = '') {
         alert('setHeightScreenAgain: ' + e);
     }
 }
-
+================================================2018/01/03 weekrange
+function weekRange(start, end, firstDayName, lastDayName) {
+    try {
+        var results    = [];
+        var days       = {sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+        var firstDay   = days[firstDayName.toLowerCase().substr(0,3)];
+        var lastDay    = days[lastDayName.toLowerCase().substr(0,3)];
+        // Copy start date
+        var endDate    = new Date(end);
+        var fromDay    = new Date(start);
+        var toDay      = new Date(start);
+        var dayOfStart = fromDay.getDay();
+        var isStart    = (dayOfStart == 0 || dayOfStart == 6) ? false : true;
+        // Shift to next of required days
+        if(isStart) {
+            fromDay.setDate(fromDay.getDate() + (firstDay - fromDay.getDay() - 7) % 7);
+        }else {
+            fromDay.setDate(fromDay.getDate() + (firstDay - fromDay.getDay() + 7) % 7);
+        }
+        toDay.setDate(toDay.getDate() + (lastDay - toDay.getDay() + 7) % 7);
+        // While less than end date, add dates to result array
+        do {
+            var tmpDate = {};
+            if(isStart) {
+                tmpDate.date_from = start;
+                isStart = false;
+            }else {
+                tmpDate.date_from = fromDay.toLocaleDateString('ja-JP');
+            }
+            if(toDay >= endDate) {
+                tmpDate.date_to = end;
+            }else {
+                tmpDate.date_to = toDay.toLocaleDateString('ja-JP');
+            }
+            //Add dates to date list
+            results.push(tmpDate);
+            //increasing date up to a week
+            fromDay.setDate(fromDay.getDate() + 7);
+            toDay.setDate(toDay.getDate() + 7);
+        }while (fromDay <= endDate)
+        return results;
+    } catch (e) {
+        console.log('weekRange: ' + e.message);
+    }
+} 
