@@ -1,4 +1,6 @@
 
+===================================2019/01/04 : find element by class and data attribute
+$('.btn-reply[data-parent-id=' + parent_id + ']')
 ========================================2018/12/27 colorbox
 1. js: 
 fixed: true, 
