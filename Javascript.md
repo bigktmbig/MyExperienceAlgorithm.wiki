@@ -259,3 +259,14 @@ function weekRange(start, end, firstDayName, lastDayName) {
         console.log('weekRange: ' + e.message);
     }
 } 
+=======================================0219/01/05 replace
+var arrb = ['12', '13', '14', '15'];
+var str = "@!@ fsd@!@ sdf@!@df sds";
+var res = str;
+arrb.forEach(function (item) {
+    res = res.replace(/@!@/, item.toString());
+    console.log(res);
+});
+setTimeout(function() {
+    console.log(res);
+}, 2000);
