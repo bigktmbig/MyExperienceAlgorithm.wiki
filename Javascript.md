@@ -445,3 +445,75 @@ if (typeof module != 'undefined' && typeof module.exports != 'undefined') {
 }
 
 }());
+====================================================2019/01/08 backspace element html
+if (window.getSelection && event.which == 8) { // backspace
+            // fix backspace bug in FF
+            // https://bugzilla.mozilla.org/show_bug.cgi?id=685445
+            var selection = window.getSelection();
+            if (!selection.isCollapsed || !selection.rangeCount) {
+                return;
+            }
+
+            var curRange = selection.getRangeAt(selection.rangeCount - 1);
+            if (curRange.commonAncestorContainer.nodeType == 3 && curRange.startOffset > 0) {
+                // we are in child selection. The characters of the text node is being deleted
+                return;
+            }
+
+            var range = document.createRange();
+            if (selection.anchorNode != this) {
+                // selection is in character mode. expand it to the whole editable field
+                range.selectNodeContents(this);
+                range.setEndBefore(selection.anchorNode);
+            } else if (selection.anchorOffset > 0) {
+                range.setEnd(this, selection.anchorOffset);
+            } else {
+                // reached the beginning of editable field
+                return;
+            }
+            range.setStart(this, range.endOffset - 1);
+
+
+            var previousNode = range.cloneContents().lastChild;
+            if (previousNode && previousNode.contentEditable == 'false') {
+                // this is some rich content, e.g. smile. We should help the user to delete it
+                range.deleteContents();
+                event.preventDefault();
+            }
+        }
+===================================================2019/01/08 blink cursor move to the end text in div contenteditable
+1.listen event
+var fullName    = $(this).text();
+        var userId      = $(this).data('tagger-id');
+        $('#wrap_tagger').addClass('hide');
+        //remove string tagger
+        var commentText = $('#blog_textarea').html();
+        commentText     = commentText.replace(_strTagger, '');
+        $('#blog_textarea').html(commentText);
+        //create eleTag to replace string tagger
+        var eleTag = document.createElement("span");
+        eleTag.setAttribute('class', 'spn-tagger');
+        eleTag.setAttribute('contenteditable', 'false');
+        eleTag.setAttribute('data-tag-user-id', userId);
+        eleTag.innerHTML = fullName + '&nbsp;';
+        $('#blog_textarea').append(eleTag);
+        // Move blink cursor to the end (after eleTag)
+        placeCaretAfter(eleTag);
+2.range function
+function placeCaretAfter(el) {
+    el.focus();
+    if (typeof window.getSelection != "undefined"
+            && typeof document.createRange != "undefined") {
+        var range = document.createRange();
+        range.setStartAfter(el);
+        range.collapse(true);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+    } else if (typeof document.body.createTextRange != "undefined") {
+        var textRange = document.body.createTextRange();
+        textRange.moveToElementText(el);
+        textRange.collapse(false);
+        textRange.select();
+    }
+}
