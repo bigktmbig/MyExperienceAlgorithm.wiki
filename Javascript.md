@@ -498,6 +498,7 @@ var fullName    = $(this).text();
         eleTag.setAttribute('data-tag-user-id', userId);
         eleTag.innerHTML = fullName + '&nbsp;';
         $('#blog_textarea').append(eleTag);
+        $('#blog_textarea').append('&nbsp;');
         // Move blink cursor to the end (after eleTag)
         placeCaretAfter(eleTag);
 2.range function
