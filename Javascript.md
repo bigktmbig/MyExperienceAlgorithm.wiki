@@ -483,6 +483,7 @@ if (window.getSelection && event.which == 8) { // backspace
         }
 ===================================================2019/01/08 blink cursor move to the end text in div contenteditable
 1.listen event
+evt.preventDefault();
 var fullName    = $(this).text();
         var userId      = $(this).data('tagger-id');
         $('#wrap_tagger').addClass('hide');
