@@ -1,3 +1,2 @@
 ========================================================2019/01/11 
-1. Get last match value( @abc hello **@bcd** )
-\s\@([^@]+)$
+1. Get last match value( @abc hello **@bcd** ): \s\@([^@]+)$
