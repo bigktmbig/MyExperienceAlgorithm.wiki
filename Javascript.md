@@ -446,41 +446,45 @@ if (typeof module != 'undefined' && typeof module.exports != 'undefined') {
 
 }());
 ====================================================2019/01/08 backspace element html
-if (window.getSelection && event.which == 8) { // backspace
-            // fix backspace bug in FF
-            // https://bugzilla.mozilla.org/show_bug.cgi?id=685445
-            var selection = window.getSelection();
-            if (!selection.isCollapsed || !selection.rangeCount) {
-                return;
-            }
-
-            var curRange = selection.getRangeAt(selection.rangeCount - 1);
-            if (curRange.commonAncestorContainer.nodeType == 3 && curRange.startOffset > 0) {
-                // we are in child selection. The characters of the text node is being deleted
-                return;
-            }
-
-            var range = document.createRange();
-            if (selection.anchorNode != this) {
-                // selection is in character mode. expand it to the whole editable field
-                range.selectNodeContents(this);
-                range.setEndBefore(selection.anchorNode);
-            } else if (selection.anchorOffset > 0) {
-                range.setEnd(this, selection.anchorOffset);
-            } else {
-                // reached the beginning of editable field
-                return;
-            }
-            range.setStart(this, range.endOffset - 1);
-
-
-            var previousNode = range.cloneContents().lastChild;
-            if (previousNode && previousNode.contentEditable == 'false') {
-                // this is some rich content, e.g. smile. We should help the user to delete it
-                range.deleteContents();
-                event.preventDefault();
-            }
+function backspaceComment(comment_div, evt) {
+    try {
+        // fix backspace bug in FF
+        // https://bugzilla.mozilla.org/show_bug.cgi?id=685445
+        var selection = window.getSelection();
+        if (!selection.isCollapsed || !selection.rangeCount) {
+            return;
         }
+
+        var curRange = selection.getRangeAt(selection.rangeCount - 1);
+        if (curRange.commonAncestorContainer.nodeType == 3 && curRange.startOffset > 0) {
+            // we are in child selection. The characters of the text node is being deleted
+            return;
+        }
+
+        var range = document.createRange();
+        if (selection.anchorNode != comment_div) {
+            // selection is in character mode. expand it to the whole editable field
+            range.selectNodeContents(comment_div);
+            range.setEndBefore(selection.anchorNode);
+        } else if (selection.anchorOffset > 0) {
+            range.setEnd(comment_div, selection.anchorOffset);
+        } else {
+            // reached the beginning of editable field
+            return;
+        }
+        range.setStart(comment_div, range.endOffset - 1);
+
+
+        var previousNode = range.cloneContents().lastChild;
+        if (previousNode && previousNode.contentEditable == 'false') {
+            // this is some rich content, e.g. smile. We should help the user to delete it
+            range.deleteContents();
+            evt.preventDefault();
+        }
+    } catch(e){
+        console.log('backspaceComment: ' + e.message);
+    }
+}
 ===================================================2019/01/08 blink cursor move to the end text in div contenteditable
 1.listen event
 evt.preventDefault();
