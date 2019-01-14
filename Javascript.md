@@ -523,3 +523,8 @@ function placeCaretAfter(el) {
         textRange.select();
     }
 }
+======================================================================2019/01/14 concat string with multiline
+var style = '<style type="text/css">\n'+
+'.reg { font-size: 10pt; color:#000000; font-family:monospace } \n' +
+'.bigRed { font-size: 14pt; color:#ff0000; font-family:monospace } \n' +
+'</style>'
