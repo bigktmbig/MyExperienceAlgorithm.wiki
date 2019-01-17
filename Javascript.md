@@ -530,3 +530,5 @@ var style = '<style type="text/css">\n'+
 '</style>'
 ======================================================================2019/01/16 window.open() is blocked
 1. add async: false, in ajax.
+======================================================================2019/01/16 middle click of mouse
+1. event mousedown with event.button (0: left click, 1: middle click)
