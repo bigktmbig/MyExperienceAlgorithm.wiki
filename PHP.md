@@ -41,3 +41,5 @@ public function getListDays($sStartDate, $sEndDate){
 =============================================2018/12/26 strtotime
 $tmpDate = str_replace('/', '-', $datetime);
         $delta   = strtotime('now') - strtotime($tmpDate);
+======================================================2019/01/18 check user agent
+$iPad    = stripos($_SERVER['HTTP_USER_AGENT'],"iPad");
