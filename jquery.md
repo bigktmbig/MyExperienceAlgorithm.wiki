@@ -3,13 +3,36 @@
 $('.btn-reply[data-parent-id=' + parent_id + ']')
 ========================================2018/12/27 colorbox
 1. js: 
-fixed: true, 
+function showPopup(href, callback, width, height) {
+	if(width == undefined || (window.innerWidth<900 && width.indexOf('px')!==-1) ){
+		width = '90%';
+	}
+	if(height == undefined){
+		height = '90%';
+	}
+	var properties = {
+		href : href,
+		open : true,
+		iframe : true,
+		fastIframe : false,
+		opacity : 0.2,
+		escKey : true,
+		overlayClose : false,
+		innerWidth : width,
+		innerHeight : height,
+		reposition : false,
+		speed : 0,
+        fixed: true, 
         onOpen: function() {
             if (is_IOS) {
                 var ycoord = $(window).scrollTop(); 
                 $('#colorbox').data('ycoord',ycoord); 
                 ycoord = ycoord * -1; 
-                $('body').css('position','fixed').css('left','0px').css('right','0px').css('top',ycoord + 'px'); 
+                $('body').css('position','fixed')
+                .css('left','0px')
+                .css('right','0px')
+                .css('top',ycoord + 'px')
+                .css('overflow', 'hidden'); 
             }
         },
 		onComplete : function() {
@@ -26,14 +49,20 @@ fixed: true,
 		},
 		onClosed : function() {
             if (is_IOS) {
-                $('body').css('position','').css('left','auto').css('right','auto').css('top','auto'); 
+                $('body').css('position','')
+                .css('left','auto')
+                .css('right','auto')
+                .css('top','auto')
+                .css('overflow', 'auto'); 
                 $(window).scrollTop($('#colorbox').data('ycoord')); 
             }
 			if (callback) {
 				callback();
 			}
 		}
-
+	};
+	$.colorbox(properties);
+}
 2. css:
 html,body{
     -webkit-overflow-scrolling : touch !important;
