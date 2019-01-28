@@ -255,3 +255,5 @@ $scope.print_barcode = function (bt) {
                 }
             });
         }
+============================================================2019/01/28 filter or in repeat
+| filter:search:['color','name']
