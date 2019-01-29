@@ -43,3 +43,40 @@ $tmpDate = str_replace('/', '-', $datetime);
         $delta   = strtotime('now') - strtotime($tmpDate);
 ======================================================2019/01/18 check user agent
 $iPad    = stripos($_SERVER['HTTP_USER_AGENT'],"iPad");
+=====================================================2019/01/29 mergcells up 2 column in excel
+foreach ( $showCommentList as $comment ){ 
+                                        //
+                                        if ($cur_col_t_6 == 'G') {
+                                            $column_first_6 = $cur_col_t_6;
+                                            
+                                            for($i=1; $i <= 2; $i++) {
+                                                $cur_col_g_6++;// show G, H, I, J, K ...
+                                                $cur_col_g_now_6 = $cur_col_g_6;
+                                                if ($i == 1) {
+                                                    $cur_col_t_6++; 
+                                                    $cur_col_t_6 = $cur_col_g_6;
+                                                }
+                                            }
+                                            $cur_col_g_6 = $cur_col_g_now_6;
+                                            $cur_col_t_6    = $cur_col_t_6;
+                                            // rows excel 6
+                                            $current_cells_6  = $column_first_6.$row_gcomment_label.':'.$cur_col_t_6.$row_gcomment_label;
+                                        }else{
+                                            $column_first_6 = $cur_col_g_6;
+
+                                            for($i=1; $i <= 2; $i++) {
+                                                $cur_col_g_6++;// show G, H, I, J, K ...
+                                                $cur_col_g_now_6 = $cur_col_g_6;
+                                                if ($i == 1) {
+                                                    $cur_col_t_6++; 
+                                                    $cur_col_t_6 = $cur_col_g_6;
+                                                }
+                                            }
+                                            $cur_col_g_6 = $cur_col_g_now_6;
+                                            $cur_col_t_6    = $cur_col_t_6;
+                                            // rows excel 6
+                                            $current_cells_6  = $column_first_6.$row_gcomment_label.':'.$cur_col_t_6.$row_gcomment_label;
+                                        }
+                                        $sheet->mergeCells($current_cells_6);
+                                        $sheet->setCellValue($column_first_6.$row_gcomment_label, $comment);
+                                    }
