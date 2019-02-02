@@ -532,3 +532,17 @@ var style = '<style type="text/css">\n'+
 1. add async: false, in ajax.
 ======================================================================2019/01/16 middle click of mouse
 1. event mousedown with event.button (0: left click, 1: middle click)
+======================================================================2019/02/02 mon, sun of week
+Date.prototype.GetFirstDayOfWeek = function() {
+    return (new Date(this.setDate(this.getDate() - this.getDay())));
+}
+
+Date.prototype.GetLastDayOfWeek = function() {
+    return (new Date(this.setDate(this.getDate() - this.getDay() +6)));
+}
+
+var today = new Date();
+
+alert(today.GetFirstDayOfWeek());
+
+alert(today.GetLastDayOfWeek());
