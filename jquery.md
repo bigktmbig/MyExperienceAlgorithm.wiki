@@ -1,4 +1,10 @@
+===========================================2019/02/11 scroll from bottom to top
+const is_Mobile         = !!/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) && !window.MSStream;
 
+            if(is_Mobile) {
+                $('#div_id').css('top','1500px');
+                $('#div_id').animate({top: '0px'}, 350);
+            }
 ===================================2019/01/04 : find element by class and data attribute
 $('.btn-reply[data-parent-id=' + parent_id + ']')
 ========================================2018/12/27 colorbox
