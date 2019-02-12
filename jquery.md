@@ -1,3 +1,24 @@
+==============================================2019/02/12 datetimepicker bootstrap inorge input readonly
+<input type="text" name="demo" class="demo" value="" readonly />
+
+$('.datetimepicker1').datetimepicker({
+                    locale: locale,
+                    format: 'YYYYMMDD',
+                    ignoreReadonly: true,
+                }).on('dp.change', function(e){
+                    if (e.oldDate !== null)
+                    {
+                        var newdate = new Date(e.date);
+                        var element = $(this).find('.month-current');
+                        var year    = newdate.getFullYear()*1;
+                        var month   = newdate.getMonth()*1;
+                        if(month == 0) {
+                            year--;
+                            month = 12;
+                        }
+                    }
+                });
+
 ===========================================2019/02/11 scroll from bottom to top
 const is_Mobile         = !!/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) && !window.MSStream;
 
