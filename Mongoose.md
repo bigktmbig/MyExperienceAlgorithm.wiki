@@ -93,3 +93,5 @@ Friend.findOneAndUpdate(
          } else {
             callback(response);
          }
+===========================================================2019/02/19 find with sort and limit
+Room.find({}, null, {sort: {date: -1}, limit: 30}, function(err, docs) { ... });
