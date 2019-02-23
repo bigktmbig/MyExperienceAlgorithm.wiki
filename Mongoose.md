@@ -95,3 +95,18 @@ Friend.findOneAndUpdate(
          }
 ===========================================================2019/02/19 find with sort and limit
 Room.find({}, null, {sort: {date: -1}, limit: 30}, function(err, docs) { ... });
+=======================================================2019/02/23 update object in array of a document
+Service.findOneAndUpdate(
+        {
+            code: reqService.code, 
+            "branch_list.shop_id": shopId
+        }, 
+        { $inc: { "branch_list.$.sell": -reqQty } }, 
+        {}, 
+        function(error, ser_get){
+            if(error){
+                res.json(error);
+            }else{
+                res.json(ser_get);
+            }
+        });
