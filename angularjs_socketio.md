@@ -257,3 +257,12 @@ $scope.print_barcode = function (bt) {
         }
 ============================================================2019/01/28 filter or in repeat
 | filter:search:['color','name']
+============================================================2019/01/28 
+angular.forEach(roomTo.bill, function(serviceOrg) {
+                    angular.forEach(arrMoveTmp, function(serviceMov, idx, obj) {
+                        if(serviceOrg._id == serviceMov._id){
+                            serviceOrg.qty += serviceMov.qty * 1;
+                            obj.splice(idx, 1);
+                        }
+                    });
+                });
