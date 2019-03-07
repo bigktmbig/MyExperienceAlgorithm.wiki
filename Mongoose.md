@@ -110,3 +110,26 @@ Service.findOneAndUpdate(
                 res.json(ser_get);
             }
         });
+===================================================================20190307 update field in array
+app.post('/api/update_bill_action', function(req, res) {
+        Room.findOne({_id: req.body.id}, function(error, room){
+            if(error){
+                res.json(error);
+            }
+            else if(room == null){
+                res.json('no such sevice!')
+            }
+            else{
+                room.bill.forEach(function (service, index) {
+                    service.action = 'finish';
+                    room.markModified('bill.' + index);
+                });
+                room.save( function(error, data){
+                    if(error){
+                        res.json(error);
+                    }
+                    res.json(data);
+                });
+            }
+        });
+    });
