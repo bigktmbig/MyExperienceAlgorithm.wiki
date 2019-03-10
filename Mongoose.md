@@ -133,3 +133,15 @@ app.post('/api/update_bill_action', function(req, res) {
             }
         });
     });
+====================================================================2019/03/10 sort, skip, limit
+var queries = req.query.data;
+        var pageNumber = parseInt(req.query.pageNumber);
+        var limit = parseInt(req.query.limit);
+        Service.find(queries, null, {sort: {create: -1}, limit: limit, skip: pageNumber*limit}, function(err, services) {
+            // if there is an error retrieving, send the error. nothing after res.send(err) will execute
+            if (err){
+                res.send(err)
+            }else {
+                res.json(services);
+            }
+        });
