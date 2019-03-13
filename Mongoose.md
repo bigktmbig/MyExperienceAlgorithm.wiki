@@ -145,3 +145,32 @@ var queries = req.query.data;
                 res.json(services);
             }
         });
+=============================================================2019/03/14 aggregate
+var dataFilter = [
+        { "$project": {
+            name : 1,
+            _id : 1,
+            create : 1,
+            name : 1,
+            img : 1,
+            code : 1,
+            price : 1,
+            price_mua : 1,
+            price_chiphi : 1,
+            price_von : 1,
+            price_si : 1,
+            qty : 1,
+            sell : 1,
+            sell_tam : 1,
+            ncs : 1,
+            supplier: 1,
+            category : 1,
+            status : 1,
+            date_expire : 1,
+            unit : 1,
+            qty_inventory: { "$subtract": [ "$qty", "$sell" ] }
+        }},
+        { "$match": { "qty_inventory": { "$gt": 10 } }},
+        ];
+Model.aggregate(dataFilter, function (err, tests){
+});
