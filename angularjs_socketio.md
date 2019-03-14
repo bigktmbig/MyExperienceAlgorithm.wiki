@@ -266,3 +266,9 @@ angular.forEach(roomTo.bill, function(serviceOrg) {
                         }
                     });
                 });
+========================================================2019/03/14 set scope
+ng-change="set_scope('start_search',start_search)"
+
+$scope.set_scope = function(key,value){
+            $scope[key] = value ;
+        }
