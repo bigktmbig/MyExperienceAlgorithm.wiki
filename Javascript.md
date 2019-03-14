@@ -546,3 +546,11 @@ var today = new Date();
 alert(today.GetFirstDayOfWeek());
 
 alert(today.GetLastDayOfWeek());
+======================================================2019/03/14 obj is empty
+function isEmpty(obj) {
+    for(var key in obj) {
+        if(obj.hasOwnProperty(key))
+            return false;
+    }
+    return true;
+}
