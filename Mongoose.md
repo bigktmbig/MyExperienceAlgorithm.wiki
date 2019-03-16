@@ -174,7 +174,19 @@ var dataFilter = [
         ];
 Model.aggregate(dataFilter, function (err, tests){
 });
-==================================================// get all services follow search, pagination
+==================================================2019/03/16  get all services follow search, pagination
+    // get 30 services sellest
+    app.get('/api/services_sellest', function(req, res) {
+        // use mongoose to get all services in the database
+        Service.find({}, null, {sort: {sell: -1}, limit: 30}, function(err, services) {
+            // if there is an error retrieving, send the error. nothing after res.send(err) will execute
+            if (err)
+                res.send(err)
+            res.json(services); // return all services in JSON format
+        });
+    });
+
+    // get all services follow search, pagination
     app.get('/api/services_query', function(req, res) {
         // use mongoose to get all services in the database
         function replace_all(pStr='') {
@@ -200,7 +212,7 @@ Model.aggregate(dataFilter, function (err, tests){
         var queries = req.query.data;
         queries = JSON.parse(queries);
 
-        console.log(queries);
+        // console.log(queries);
         var pageNumber = parseInt(req.query.pageNumber - 1);
         var limit = parseInt(req.query.limit);
         var dataFilter = [
@@ -229,6 +241,10 @@ Model.aggregate(dataFilter, function (err, tests){
                 qty_inventory: { "$subtract": [ "$qty", "$sell" ]}
             }
         },
+        {
+            "$match": {
+            }
+        },
         { 
             "$sort": {"create": -1}
         },
@@ -237,10 +253,6 @@ Model.aggregate(dataFilter, function (err, tests){
         },
         { 
             "$limit": limit
-        },
-        {
-            "$match": {
-            }
         }
         ];
 
@@ -281,10 +293,10 @@ Model.aggregate(dataFilter, function (err, tests){
 
         if(queries.quantityExpire && queries.quantityExpire != -1) {
             if(queries.quantityExpire == 0) {
-                dataFilter[4]["$match"]["qty_inventory"] = {"$lte": 0};
+                dataFilter[1]["$match"]["qty_inventory"] = {"$lte": 0};
                 dataCount[1]["$match"]["qty_inventory"] = {"$lte": 0};
             }else {
-                dataFilter[4]["$match"]["qty_inventory"] = {"$lte": queries.quantityExpire, "$gt": 0};
+                dataFilter[1]["$match"]["qty_inventory"] = {"$lte": queries.quantityExpire, "$gt": 0};
                 dataCount[1]["$match"]["qty_inventory"] = {"$lte": queries.quantityExpire, "$gt": 0};
             }
         }
@@ -293,22 +305,22 @@ Model.aggregate(dataFilter, function (err, tests){
         }
         if(queries.name && queries.name != '') {
             queries.name = replace_all(queries.name);
-            dataFilter[4]["$match"]["name"] = { $regex: '^.*' + queries.name + '.*$', $options:'i' };
+            dataFilter[1]["$match"]["name"] = { $regex: '^.*' + queries.name + '.*$', $options:'i' };
             dataCount[1]["$match"]["name"] = { $regex: '^.*' + queries.name + '.*$', $options:'i' };
         }
         if(queries.code && queries.code != '') {
             queries.code = replace_all(queries.code);
-            dataFilter[4]["$match"]["code"] = { $regex: '^.*' + queries.code + '.*$', $options:'i' };
+            dataFilter[1]["$match"]["code"] = { $regex: '^.*' + queries.code + '.*$', $options:'i' };
             dataCount[1]["$match"]["code"] = { $regex: '^.*' + queries.code + '.*$', $options:'i' };
         }
         if(queries.categoryCode && queries.categoryCode != '') {
             queries.categoryCode = replace_all(queries.categoryCode);
-            dataFilter[4]["$match"]["category.code"] = { $regex: '^.*' + queries.categoryCode + '.*$', $options:'i' };
+            dataFilter[1]["$match"]["category.code"] = { $regex: '^.*' + queries.categoryCode + '.*$', $options:'i' };
             dataCount[1]["$match"]["category.code"] = { $regex: '^.*' + queries.categoryCode + '.*$', $options:'i' };
         }
         if(queries.supplierCode && queries.supplierCode != '') {
             queries.supplierCode = replace_all(queries.supplierCode);
-            dataFilter[4]["$match"]["supplier.code"] = { $regex: '^.*' + queries.supplierCode + '.*$', $options:'i' };
+            dataFilter[1]["$match"]["supplier.code"] = { $regex: '^.*' + queries.supplierCode + '.*$', $options:'i' };
             dataCount[1]["$match"]["supplier.code"] = { $regex: '^.*' + queries.supplierCode + '.*$', $options:'i' };
         }
         if(queries.date && queries.date != null && !isEmpty(queries.date)) {
@@ -326,13 +338,13 @@ Model.aggregate(dataFilter, function (err, tests){
                 dateEndTmp.setSeconds(59);
                 var compEnd = dateEndTmp.getTime();
 
-                dataFilter[4]["$match"]["create"] = {"$gte": compStart, "$lte": compEnd};
+                dataFilter[1]["$match"]["create"] = {"$gte": compStart, "$lte": compEnd};
                 dataCount[1]["$match"]["create"] = {"$gte": compStart, "$lte": compEnd};
 
             }
         }
 
-        console.log(dataFilter);
+        // console.log(dataFilter);
         // console.log(dataCount);
         Service.aggregate(dataFilter, function(err, services) {
             // if there is an error retrieving, send the error. nothing after res.send(err) will execute
