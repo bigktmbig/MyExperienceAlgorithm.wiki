@@ -174,3 +174,182 @@ var dataFilter = [
         ];
 Model.aggregate(dataFilter, function (err, tests){
 });
+==================================================// get all services follow search, pagination
+    app.get('/api/services_query', function(req, res) {
+        // use mongoose to get all services in the database
+        function replace_all(pStr='') {
+            var str = pStr;
+            str = str.toLowerCase();
+            str = str.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a");
+            str = str.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g, "e");
+            str = str.replace(/ì|í|ị|ỉ|ĩ/g, "i");
+            str = str.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g, "o");
+            str = str.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g, "u");
+            str = str.replace(/ỳ|ý|ỵ|ỷ|ỹ/g, "y");
+            str = str.replace(/đ/g, "d");
+            return str;
+        }
+        function isEmpty(obj) {
+            for(var key in obj) {
+                if(obj.hasOwnProperty(key))
+                    return false;
+            }
+            return true;
+        }
+
+        var queries = req.query.data;
+        queries = JSON.parse(queries);
+
+        console.log(queries);
+        var pageNumber = parseInt(req.query.pageNumber - 1);
+        var limit = parseInt(req.query.limit);
+        var dataFilter = [
+        { 
+            "$project": {
+                name : 1,
+                _id : 1,
+                create : 1,
+                name : 1,
+                img : 1,
+                code : 1,
+                price : 1,
+                price_mua : 1,
+                price_chiphi : 1,
+                price_von : 1,
+                price_si : 1,
+                qty : 1,
+                sell : 1,
+                sell_tam : 1,
+                ncs : 1,
+                supplier: 1,
+                category : 1,
+                status : 1,
+                date_expire : 1,
+                unit : 1,
+                qty_inventory: { "$subtract": [ "$qty", "$sell" ]}
+            }
+        },
+        { 
+            "$sort": {"create": -1}
+        },
+        { 
+            "$skip": pageNumber * limit
+        },
+        { 
+            "$limit": limit
+        },
+        {
+            "$match": {
+            }
+        }
+        ];
+
+        var dataCount = [
+        { 
+            "$project": {
+                name : 1,
+                _id : 1,
+                create : 1,
+                name : 1,
+                img : 1,
+                code : 1,
+                price : 1,
+                price_mua : 1,
+                price_chiphi : 1,
+                price_von : 1,
+                price_si : 1,
+                qty : 1,
+                sell : 1,
+                sell_tam : 1,
+                ncs : 1,
+                supplier: 1,
+                category : 1,
+                status : 1,
+                date_expire : 1,
+                unit : 1,
+                qty_inventory: { "$subtract": [ "$qty", "$sell" ]}
+            }
+        },
+        {
+            "$match": {
+            }
+        },
+        {
+            $count: "total"
+        }
+        ];
+
+        if(queries.quantityExpire && queries.quantityExpire != -1) {
+            if(queries.quantityExpire == 0) {
+                dataFilter[4]["$match"]["qty_inventory"] = {"$lte": 0};
+                dataCount[1]["$match"]["qty_inventory"] = {"$lte": 0};
+            }else {
+                dataFilter[4]["$match"]["qty_inventory"] = {"$lte": queries.quantityExpire, "$gt": 0};
+                dataCount[1]["$match"]["qty_inventory"] = {"$lte": queries.quantityExpire, "$gt": 0};
+            }
+        }
+        if(queries.dateExpire && queries.dateExpire != '') {
+
+        }
+        if(queries.name && queries.name != '') {
+            queries.name = replace_all(queries.name);
+            dataFilter[4]["$match"]["name"] = { $regex: '^.*' + queries.name + '.*$', $options:'i' };
+            dataCount[1]["$match"]["name"] = { $regex: '^.*' + queries.name + '.*$', $options:'i' };
+        }
+        if(queries.code && queries.code != '') {
+            queries.code = replace_all(queries.code);
+            dataFilter[4]["$match"]["code"] = { $regex: '^.*' + queries.code + '.*$', $options:'i' };
+            dataCount[1]["$match"]["code"] = { $regex: '^.*' + queries.code + '.*$', $options:'i' };
+        }
+        if(queries.categoryCode && queries.categoryCode != '') {
+            queries.categoryCode = replace_all(queries.categoryCode);
+            dataFilter[4]["$match"]["category.code"] = { $regex: '^.*' + queries.categoryCode + '.*$', $options:'i' };
+            dataCount[1]["$match"]["category.code"] = { $regex: '^.*' + queries.categoryCode + '.*$', $options:'i' };
+        }
+        if(queries.supplierCode && queries.supplierCode != '') {
+            queries.supplierCode = replace_all(queries.supplierCode);
+            dataFilter[4]["$match"]["supplier.code"] = { $regex: '^.*' + queries.supplierCode + '.*$', $options:'i' };
+            dataCount[1]["$match"]["supplier.code"] = { $regex: '^.*' + queries.supplierCode + '.*$', $options:'i' };
+        }
+        if(queries.date && queries.date != null && !isEmpty(queries.date)) {
+
+            if(queries.date.start != '' && queries.date.start != null && queries.date.end != '' && queries.date.end != null) {
+                var dateStartTmp = new Date(queries.date.start);
+                dateStartTmp.setHours(0);
+                dateStartTmp.setMinutes(0);
+                dateStartTmp.setSeconds(1);
+                var compStart = dateStartTmp.getTime();
+
+                var dateEndTmp = new Date(queries.date.end);
+                dateEndTmp.setHours(23);
+                dateEndTmp.setMinutes(59);
+                dateEndTmp.setSeconds(59);
+                var compEnd = dateEndTmp.getTime();
+
+                dataFilter[4]["$match"]["create"] = {"$gte": compStart, "$lte": compEnd};
+                dataCount[1]["$match"]["create"] = {"$gte": compStart, "$lte": compEnd};
+
+            }
+        }
+
+        console.log(dataFilter);
+        // console.log(dataCount);
+        Service.aggregate(dataFilter, function(err, services) {
+            // if there is an error retrieving, send the error. nothing after res.send(err) will execute
+            if (err){
+                res.send(err)
+            }else {
+                Service.aggregate(dataCount, function(err, items) {
+                    if (err){
+                        res.send(err);
+                    }else {
+                        if(items.length > 0) {
+                            res.json({data:services, total: items[0].total});
+                        }else {
+                            res.json({data:services, total: 0});
+                        }
+                    }
+                });
+            }
+        });
+    });
