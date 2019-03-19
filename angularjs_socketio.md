@@ -272,3 +272,7 @@ ng-change="set_scope('start_search',start_search)"
 $scope.set_scope = function(key,value){
             $scope[key] = value ;
         }
+===================================================2019/03/19 encodeURI and stringify
+$scope.exportListServices = function () {
+            window.location.href = '/api/export-services?data=' + encodeURI(JSON.stringify($scope.dataFilter));
+        }
