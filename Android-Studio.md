@@ -2,3 +2,6 @@
 1. Enable "Intel Virtual Technology" in BIOS Advanced setting
 2. run file: C:\Users\MyPC\AppData\Local\Android\Sdk\extras\intel\Hardware_Accelerated_Execution_Manager\intelhaxm-android.exe
 3. Copy tools.jar from C:\Program Files\Java\jdk1.8.0_121\lib to C:\Program Files\Java\jre1.8\lib
+4. cd android && gradlew clean
+5. npm start -- --reset-cache
+6. react-native run-android
