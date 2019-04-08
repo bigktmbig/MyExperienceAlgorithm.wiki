@@ -5,3 +5,4 @@
 4. cd android && gradlew clean
 5. npm start -- --reset-cache
 6. react-native run-android
+Sumary: cd android && gradlew clean && cd .. && npm start -- --reset-cache && react-native run-android
