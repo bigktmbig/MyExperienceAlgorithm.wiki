@@ -6,5 +6,5 @@
 5. npm start -- --reset-cache
 6. react-native run-android
 Sumary: cd android && gradlew clean && cd .. && npm start -- --reset-cache && .exit && react-native run-android
-7. build apk: cd android && gradlew assembleRelease
+7. build apk: cd android && gradlew assembleRelease && cd ..
 * build by gradlew: gradlew :buckWrapper
