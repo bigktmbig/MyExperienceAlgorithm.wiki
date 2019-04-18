@@ -1,3 +1,4 @@
+* mongod --dbpath=yourdirectory\data\db
 * connect: name: `localhost` string: `mongodb://127.0.0.1:27017`
 * export collection:
 `mongoexport --db test --collection traffic --out traffic.json`
