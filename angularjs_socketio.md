@@ -276,3 +276,25 @@ $scope.set_scope = function(key,value){
 $scope.exportListServices = function () {
             window.location.href = '/api/export-services?data=' + encodeURI(JSON.stringify($scope.dataFilter));
         }
+===================================================== Merge 2 arr to 1 with custom field
+
+        $scope.mergeArrayNote = function() {
+            var arrNote = [];
+            $scope.arrShop.map(function (shop, i) {
+                $scope.arrNotification.map(function (notification, i2) {
+                    arrNote.push({
+                        shop: {
+                            _id: shop._id, 
+                            name: shop.name, 
+                        },
+                        notification: {
+                            _id: notification._id
+                        },
+                        created : (new Date()).getTime(),
+                        updated : (new Date()).getTime(),
+                        isRead : false
+                    });
+                });
+            });
+            return arrNote;
+        }
