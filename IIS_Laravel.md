@@ -4,8 +4,8 @@ FastCgiModule
 "C:\Program Files\PHP\v7.0\php-cgi.exe"
 PHP7_via_FastCGI
 ==========================sonarqube
-- create sonar-project.properties file
-- cd C:\sonarqube-6.7.2\sonarqube-6.7.2\bin\windows-x86-64 StartSonar.bat
+* create sonar-project.properties file
+* cd C:\sonarqube-6.7.2\sonarqube-6.7.2\bin\windows-x86-64 StartSonar.bat
 =================================web.config
 <configuration>
 <system.webServer>
@@ -25,20 +25,20 @@ PHP7_via_FastCGI
 </configuration>
 ===========================================enable pdo php.ini
 
-extension=php_pdo.dll
-extension=php_pdo_firebird.dll
-extension=php_pdo_mssql.dll
-extension=php_pdo_mysql.dll
-extension=php_pdo_oci.dll
-extension=php_pdo_oci8.dll
-extension=php_pdo_odbc.dll
-extension=php_pdo_pgsql.dll
-extension=php_pdo_sqlite.dll
+* extension=php_pdo.dll
+* extension=php_pdo_firebird.dll
+* extension=php_pdo_mssql.dll
+* extension=php_pdo_mysql.dll
+* extension=php_pdo_oci.dll
+* extension=php_pdo_oci8.dll
+* extension=php_pdo_odbc.dll
+* extension=php_pdo_pgsql.dll
+* extension=php_pdo_sqlite.dll
 ================================  xóa cache project
-php artisan config:cache
-php artisan route:cache
-php artisan cache:clear
-php artisan config:clear
+* php artisan config:cache
+* php artisan route:cache
+* php artisan cache:clear
+* php artisan config:clear
 
 2. change file DAO.php
 // $db = $this_->connectDB();//
@@ -50,11 +50,11 @@ I can only recommend You to check Your .env file
 and make sure BROADCAST_DRIVER is not log (try pusher) 
 and also don't forget to keep running queue listener:
 
-php artisan queue:listen
-php artisan queue:listen redis
-stop: php artisan queue:work connection --daemon
-php artisan up	: live page
-php artisan down : die page
+* php artisan queue:listen
+* php artisan queue:listen redis
+* stop: php artisan queue:work connection --daemon
+* php artisan up	(live page)
+* php artisan down      (die page)
 ===== 
 /**
  * The event's broadcast name.
