@@ -8,3 +8,5 @@
 Sumary: cd android && gradlew clean && cd .. && npm start -- --reset-cache && .exit && react-native run-android
 7. build apk: cd android && gradlew assembleRelease && cd ..
 * build by gradlew: gradlew :buckWrapper
+===========================================com.android.ddmlib.InstallException: ..... INSTALL_FAILED_VERSION_DOWNGRADE
+* delete app install in device(both virtual device)
