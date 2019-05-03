@@ -10,3 +10,5 @@ Sumary: cd android && gradlew clean && cd .. && npm start -- --reset-cache && .e
 * build by gradlew: gradlew :buckWrapper
 ===========================================com.android.ddmlib.InstallException: ..... INSTALL_FAILED_VERSION_DOWNGRADE
 * delete app install in device(both virtual device)
+=================================================create debug.keystore
+* keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000
