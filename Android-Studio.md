@@ -12,3 +12,6 @@ Sumary: cd android && gradlew clean && cd .. && npm start -- --reset-cache && .e
 * delete app install in device(both virtual device)
 =================================================create debug.keystore
 * keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000
+
+=================================build dependence 
+react-native link
