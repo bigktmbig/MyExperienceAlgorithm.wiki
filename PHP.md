@@ -80,3 +80,6 @@ foreach ( $showCommentList as $comment ){
                                         $sheet->mergeCells($current_cells_6);
                                         $sheet->setCellValue($column_first_6.$row_gcomment_label, $comment);
                                     }
+
+==========================================2019/05/23 thêm 0 trước tháng <10
+str_pad(11,2,"0",STR_PAD_LEFT);
