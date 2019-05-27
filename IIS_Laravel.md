@@ -83,3 +83,6 @@ Route::get('/broadcast', function() {
 
     return $aa;
 });
+
+===========================================================access from other PC
+php artisan serve --host 0.0.0.0 --port 8083
