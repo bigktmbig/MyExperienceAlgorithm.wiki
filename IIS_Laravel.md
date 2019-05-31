@@ -86,3 +86,24 @@ Route::get('/broadcast', function() {
 
 ===========================================================access from other PC
 php artisan serve --host 0.0.0.0 --port 8083
+=========================================================push array to same member_id (member_id: 1, reviewer_id: [2,3])
+$data_return['memberReviewers'] = array();
+            $tmpMemberId = '';
+            $tmpKey      = -1;
+            $tmpCount    = 0;
+            if (isset($data[1])) {
+                foreach ($data[1] as $key => $dataRow) {
+                    if($dataRow['member_id'] != $tmpMemberId) {
+                        $tmpMemberId = $dataRow['member_id'];
+                        $tmpKey++;
+                        $tmpCount    = 0;
+                        $data_return['memberReviewers'] = array_add($data_return['memberReviewers'], $tmpKey, array(
+                            'member_id'   => $dataRow['member_id'],
+                            'reviewer_id' => array($tmpCount => $dataRow['reviewer_id']),
+                        ));
+                    }else {
+                        $tmpCount++;
+                        $data_return['memberReviewers'][$tmpKey]['reviewer_id'] = array_add($data_return['memberReviewers'][$tmpKey]['reviewer_id'], $tmpCount, $dataRow['reviewer_id']);
+                    }
+                }
+            }
