@@ -3,7 +3,7 @@ DROP TABLE [dbo].[AssessmentBatch]
 GO
 /****** Object:  Table [dbo].[AssessmentBatch]    Script Date: 2017/10/08 9:07:06 *****
 --*  更新日/create date			:	2018/10/08                  
---*　更新者/creater				:	TriVH - ANS848
+--*　更新者/creater				:	
 */
 SET ANSI_NULLS ON
 GO
@@ -63,3 +63,6 @@ GO
     1. Delete xóa theo điều kiện
     2. Truncate xóa toàn bộ record
 * Default value: string-> space(0), int->0, date-> SYSDATETIME().
+* Can not connect to server: services.msc
+    1. start : SQL SERVER
+    2. restart : SQL Vss Writter
