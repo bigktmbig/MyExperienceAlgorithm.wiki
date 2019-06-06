@@ -1,6 +1,7 @@
 * endDate.toLocaleDateString('ja-JP'); //2018/12/15
 * new Date for timestamp: `new Date(+Milliseconds);` or `new Date(parseInt(Milliseconds,10));`
 * new Date([number time]*1).toISOString()
+* add 0 for date, month: var month        = '0' + monthTmp.toString().substr(-2);
 * get array unique element from a given array:
 `function getUniqueElements(array) {`
 `var counter = {};`
