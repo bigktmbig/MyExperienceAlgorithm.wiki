@@ -1,10 +1,5 @@
-
-DROP TABLE [dbo].[AssessmentBatch]
+DROP TABLE [dbo].[Example]
 GO
-/****** Object:  Table [dbo].[AssessmentBatch]    Script Date: 2017/10/08 9:07:06 *****
---*  更新日/create date			:	2018/10/08                  
---*　更新者/creater				:	
-*/
 SET ANSI_NULLS ON
 GO
 
@@ -14,22 +9,22 @@ GO
 SET ANSI_PADDING ON
 GO
 
-CREATE TABLE [dbo].[AssessmentBatch](
-	[batch_id] [int] NOT NULL,
-	[batch_nm] [nvarchar](200) NOT NULL,
-	[batch_from] [date] NOT NULL,
-	[batch_to] [date] NOT NULL,
-	[batch_unit] [int] NOT NULL,
-	[created_at] [datetime2](7) NULL,
-	[created_by] [nvarchar](10) NULL,
-	[updated_at] [datetime2](7) NULL,
-	[updated_by] [nvarchar](10) NULL,
-	[deleted_at] [datetime2](7) NULL,
-	[deleted_by] [nvarchar](10) NULL,
-	[deleted_flag] [bit] NOT NULL,
- CONSTRAINT [PK_Assessment] PRIMARY KEY CLUSTERED 
+CREATE TABLE [dbo].[Example](
+    [example_id] [int] NOT NULL,
+    [example_nm] [nvarchar](50) NOT NULL,
+    [position_id] [int] NOT NULL,
+    [description] [nvarchar](200) NULL,
+    [color] [nvarchar](50) NULL,
+    [created_at] [datetime2](7) NULL,
+    [created_by] [nvarchar](10) NULL,
+    [updated_at] [datetime2](7) NULL,
+    [updated_by] [nvarchar](10) NULL,
+    [deleted_at] [datetime2](7) NULL,
+    [deleted_by] [nvarchar](10) NULL,
+    [deleted_flag] [bit] NOT NULL,
+ CONSTRAINT [PK_Example] PRIMARY KEY CLUSTERED 
 (
-	[batch_id] ASC
+    [example_id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
