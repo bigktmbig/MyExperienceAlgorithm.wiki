@@ -61,3 +61,72 @@ GO
 * Can not connect to server: services.msc
     1. start : SQL SERVER
     2. restart : SQL Vss Writter
+=========================================================Đệ Quy
+CREATE TABLE #TREE_DATA
+	(	
+		parent_task_id          INT 
+	,   task_id                 INT
+	,	project_id				NVARCHAR(10)
+	)
+	BEGIN
+		-- Check whether data level 1 exist or not
+		IF EXISTS ( SELECT  1
+					FROM    Task WITH (NOLOCK)
+					WHERE	
+						Task.task_id = @P_task_id
+					AND ISNULL(deleted_flag, 0)	    =   0
+					)
+		BEGIN
+			WITH TASK_CTE(
+				parent_task_id
+			,   task_id
+			,	project_id
+			)
+			AS
+			( 
+				-- Task level 1
+				SELECT
+					ISNULL(Task.parent_task_id,0)   AS  parent_task_id
+				,   ISNULL(Task.task_id,0)          AS  task_id
+				,	Task.project_id					AS	project_id
+				FROM Task WITH (NOLOCK)
+				WHERE 
+					(   @P_project_id               =   ''
+					OR  (   @P_project_id           <>  '' 
+						AND Task.project_id         =   @P_project_id 
+						)
+					)
+				AND	Task.task_id     =   @P_task_id 
+				AND ISNULL(Task.deleted_flag, 0)	        =   0
+				UNION ALL
+				-- Task level 2 and below
+				SELECT 
+					ISNULL(Task.parent_task_id,0)   AS  parent_task_id
+				,   ISNULL(Task.task_id,0)          AS  task_id
+				,	Task.project_id					AS	project_id
+				FROM Task  WITH (NOLOCK)
+				INNER JOIN TASK_CTE
+				ON (    Task.project_id     =   TASK_CTE.project_id
+					AND Task.task_id =   TASK_CTE.parent_task_id)
+
+				WHERE 
+					(   @P_project_id               =   ''
+					OR  (   @P_project_id           <> '' 
+						AND Task.project_id         =   @P_project_id 
+						)
+					)
+				AND (   Task.deleted_flag IS NULL
+					OR  Task.deleted_flag = 0
+					)
+			
+				)
+				INSERT INTO #TREE_DATA
+				SELECT
+					TASK_CTE.parent_task_id
+				,   TASK_CTE.task_id
+				,	TASK_CTE.project_id
+				FROM TASK_CTE WITH (NOLOCK)
+				OPTION (MAXRECURSION 3)
+			END
+	END
+	SELECT * FROM #TREE_DATA
