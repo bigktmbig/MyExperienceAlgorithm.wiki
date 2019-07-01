@@ -555,3 +555,41 @@ function isEmpty(obj) {
     }
     return true;
 }
+=======================================================2019/07/01 handle display time hh:mm
+const BREAK_TIME_LST = [
+    {key: 1, value: 60},
+    {key: 2, value: 45},
+    {key: 3, value: 30},
+    {key: 4, value: 15},
+    {key: 99, value: ''},
+    {key: 5, value: 0}
+];
+var time1      = $('#txt_time1').val();
+            var time2      = $('#txt_time2').val();
+            time1          = time1 != '' ? time1.replace(':','') : 0;
+            time2          = time2 != '' ? time2.replace(':','') : 0;
+            var radioValue = $('input[name=radio-group]:checked').val();
+            radioValue     = timeToNumber(radioValue);
+            radioTime      = 0;
+            BREAK_TIME_LST.forEach(function (data) {
+                if(radioValue == 99){
+                    radioTime = timeToNumber($('#rest_time').val());
+                }else if(radioValue == data.key) {
+                    radioTime = data.value;
+                }
+            });
+            var tmpTime = time2 - time1;
+            var totalTime = 0;
+            var hourActual = '00';
+            var minuteActual = '00';
+
+            if(radioTime > 0) {
+                totalTime    = (parseInt(tmpTime/100)*60) + (tmpTime%100) - radioTime;
+                hourActual   = ('0000' + (parseInt(totalTime/60)).toString()).substr(-2);
+                minuteActual = ('0000' + (parseInt(totalTime%60)).toString()).substr(-2);
+            }else {
+                totalTime    = tmpTime - radioTime;
+                hourActual   = ('0000' + totalTime.toString()).substr(-4, 2);
+                minuteActual = ('0000' + totalTime.toString()).substr(-2);
+            }
+            $('#actual').val(hourActual + ":" + minuteActual);
