@@ -29,6 +29,11 @@ function scrollToDiv(data) {
     $("html, body").delay(300).animate({
         scrollTop: $('.bokrm-wrap-item[data-date="' + data + '"]').offset().top 
     }, 1500);
+
+function scrollToDiv(data) {
+    $("html, body").delay(300).animate({
+        scrollTop: $('.bokrm-wrap-item[data-date="' + data + '"]').position().top 
+    }, 1500);
 =================================2018/12/26: create calendar
 
 function createCalendarBookingRoomMobile(paramYear, paramMonth, paramDate, action, table) {
