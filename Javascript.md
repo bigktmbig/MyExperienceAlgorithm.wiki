@@ -569,8 +569,8 @@ const BREAK_TIME_LST = [
     {key: 99, value: ''},
     {key: 5, value: 0}
 ];
-var time1      = $('#txt_time1').val();
-            var time2      = $('#txt_time2').val();
+var time1      = $('#start_time').val();
+            var time2      = $('#end_time').val();
             time1          = time1 != '' ? time1.replace(':','') : 0;
             time2          = time2 != '' ? time2.replace(':','') : 0;
             var radioValue = $('input[name=radio-group]:checked').val();
@@ -578,23 +578,18 @@ var time1      = $('#txt_time1').val();
             radioTime      = 0;
             BREAK_TIME_LST.forEach(function (data) {
                 if(radioValue == 99){
-                    radioTime = timeToNumber($('#rest_time').val());
+                    radioTime = timeToNumber($('#rest-time').val());
                 }else if(radioValue == data.key) {
                     radioTime = data.value;
                 }
             });
+            time1 = (parseInt(time1/100)*60) + (time1%100);
+            time2 = (parseInt(time2/100)*60) + (time2%100);
             var tmpTime = time2 - time1;
             var totalTime = 0;
             var hourActual = '00';
             var minuteActual = '00';
-
-            if(radioTime > 0) {
-                totalTime    = (parseInt(tmpTime/100)*60) + (tmpTime%100) - radioTime;
-                hourActual   = ('0000' + (parseInt(totalTime/60)).toString()).substr(-2);
-                minuteActual = ('0000' + (parseInt(totalTime%60)).toString()).substr(-2);
-            }else {
-                totalTime    = tmpTime - radioTime;
-                hourActual   = ('0000' + totalTime.toString()).substr(-4, 2);
-                minuteActual = ('0000' + totalTime.toString()).substr(-2);
-            }
+            totalTime    = parseInt(tmpTime - radioTime);
+            hourActual   = ('0000' + (parseInt(totalTime/60)).toString()).substr(-2);
+            minuteActual = ('0000' + (totalTime%60).toString()).substr(-2);
             $('#actual').val(hourActual + ":" + minuteActual);
