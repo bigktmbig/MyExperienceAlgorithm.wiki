@@ -25,3 +25,27 @@ export function MustMatch(controlName: string, matchingControlName: string) {
         }
     }
 }
+====================================================2019/07/12 use Fetch, httpClient, axios
+* httpClient:
+constructor(private http: HttpClient) {
+      const data = http.get('https://jsonplaceholder.typicode.com/todos/1');
+      // Subscribe to begin listening for async result
+      data.subscribe((data: Config) =>{
+          
+          console.log(data);
+      });
+  }
+* Fetch:
+constructor() {
+      const data = from(fetch('https://jsonplaceholder.typicode.com/todos/1'));
+      // Subscribe to begin listening for async result
+      data.subscribe({
+          next(response) { 
+              response.json().then(function(data) {
+                  console.log(data);
+              });
+          },
+          error(err) { console.error('Error: ' + err); },
+          complete() { console.log('Completed'); }
+      });
+  }
