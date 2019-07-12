@@ -49,3 +49,35 @@ constructor() {
           complete() { console.log('Completed'); }
       });
   }
+
+===================================================2019/07/12 singleton, multi thread
+* 1. singleton: 
+    `public class LazyInitializedSingleton {`
+
+    `private static LazyInitializedSingleton instance;`
+
+    `private LazyInitializedSingleton(){}`
+
+    `public static LazyInitializedSingleton getInstance(){`
+        `if(instance == null){`
+            `instance = new LazyInitializedSingleton();`
+        `}`
+        `return instance;`
+        `}`
+`}`
+* 2. Multi Thread: 
+    `public class ThreadSafeSingleton {`
+    `private static ThreadSafeSingleton instance;`
+    `private ThreadSafeSingleton(){}`
+
+    `public static ThreadSafeSingleton getInstance(){`
+        `if(instance == null){`
+            `synchronized(ThreadSafeSingleton.class){`
+                `if(instance == null){`
+                   `instance = new ThreadSafeSingleton();`
+                `}`
+            `}`
+        `}`
+        `return instance;`
+     `}`
+}
