@@ -365,3 +365,55 @@ Model.aggregate(dataFilter, function (err, tests){
             }
         });
     });
+======================================================count and modify return data
+async.waterfall([
+            function(callback) {
+        		// use mongoose to get all categorys in the database
+        		Category.find({"shop._id": shopParam.shop_id}, function(err, categorys) {
+        			// if there is an error retrieving, send the error. nothing after res.send(err) will execute
+        			if (err) {
+                        callback(null, err);
+                    }else {
+                        callback(null, categorys);
+                    }
+                });
+            }, function(categorys, callback) {
+                async.waterfall([
+                    function(callback) {
+                        categorys.forEach(function(category, idx) {
+                            var dataCount = [
+                            { 
+                                "$project": {
+                                    _id : 1,
+                                    category : 1
+                                }
+                            },
+                            {
+                                "$match": {
+                                    "category._id": { $regex: '^.*' + category._id + '.*$', $options:'i' }
+                                }
+                            },
+                            {
+                                "$count": "total"
+                            }
+                            ];
+                            Service.count({"category._id": category._id}, function(err, items) {
+                                if (err){
+                                    res.send(err);
+                                }else {
+                                    category.count_services = items;
+                                    categorys[idx].isModified('count_services');
+                                    if(idx == (categorys.length -1)) {
+                                        callback(null, 'done');
+                                    }
+                                }
+                            });
+                        });
+                    }
+                    ], function (err, done) {
+                        callback(null, categorys);
+                    });
+            }
+            ], function (err, result) {
+                res.json(result);
+            });
