@@ -11,7 +11,8 @@ Sumary: cd android && gradlew clean && cd .. && npm start -- --reset-cache && .e
 ===========================================com.android.ddmlib.InstallException: ..... INSTALL_FAILED_VERSION_DOWNGRADE
 * delete app install in device(both virtual device)
 =================================================create debug.keystore
+* cd android/app
 * keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000
-
+* Note: Is CN=big, OU=big, O=big, L=big, ST=VN, C=VN correct? y
 =================================build dependence 
 react-native link
