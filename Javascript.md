@@ -1,3 +1,4 @@
+* var check = RegExp('Bearer*');if (check.test(token)) {}
 * endDate.toLocaleDateString('ja-JP'); //2018/12/15
 * new Date for timestamp: `new Date(+Milliseconds);` or `new Date(parseInt(Milliseconds,10));`
 * new Date([number time]*1).toISOString()
