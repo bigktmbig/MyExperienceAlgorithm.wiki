@@ -87,3 +87,5 @@ str_pad(11,2,"0",STR_PAD_LEFT);
 ==========================================2019/06/20 cắt chuỗi và thêm 0 trước time
 $startTime = substr(str_pad('830', 4, "0", STR_PAD_LEFT), -4, 2) .':' . substr(str_pad('830', 4, "0", STR_PAD_RIGHT), -2);
                                 $endTime = substr(str_pad('1730', 4, "0", STR_PAD_LEFT), -4, 2) .':' . substr(str_pad('1730', 4, "0", STR_PAD_RIGHT), -2);
+============================================set cookie
+setcookie($name, $value, $expire, $path, $domain, $secure, $httponly )
