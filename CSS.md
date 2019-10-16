@@ -25,14 +25,23 @@ HTML:
 <footer>FOOTER</footer>
 
 CSS:
-html{ height:100%; }
-body{ min-height:100%; padding:0; margin:0; position:relative; }
+html{ 
+    height: 100%; 
+}
+body{ 
+    min-height: 100%;
+    position: relative;
+    padding-top: 100px;
+}
+body::after{ 
+    content: ''; 
+    display: block; 
+    height: 100px; 
+}
 
-body::after{ content:''; display:block; height:100px; }
-
-footer{ 
-  position:absolute; 
-  bottom:0; 
-  width:100%; 
-  height:100px; 
+.footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 30px;
 }
