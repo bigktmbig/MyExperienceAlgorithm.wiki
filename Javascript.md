@@ -13,9 +13,26 @@
   `return Object.keys(counter);`
 `}`
 
-`var unique = getUniqueElements(['cat', 'dog', 'cat']);`
+`var unique = getUniqueElements(['cat', 'dog', 'cat']);``console.log(unique);`
 
-`console.log(unique);`
+========================================================get unique follow object
+function getUnique(arr, comp) {
+
+  const unique = arr
+       .map(e => e[comp])
+
+     // store the keys of the unique objects
+    .map((e, i, final) => final.indexOf(e) === i && i)
+
+    // eliminate the dead keys & store unique objects
+    .filter(e => arr[e]).map(e => arr[e]);
+
+   return unique;
+}
+
+console.log(getUnique(arr,'id')
+========================================================
+
 
 * Get difference value of arr1 with arr2:
 `Array.prototype.difference = function(e) {`
