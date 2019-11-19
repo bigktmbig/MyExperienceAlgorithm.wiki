@@ -14,7 +14,16 @@
 `}`
 
 `var unique = getUniqueElements(['cat', 'dog', 'cat']);``console.log(unique);`
+================================================================get hour, minute from number
 
+function parseTimeFromNumber(pTime) {
+	var hourActual   = '00'; 
+	var minuteActual = '00'; 
+	hourActual       = ('0000' + (parseInt(pTime/100)).toString()).substr(-2); 
+	minuteActual     = ('0000' + (pTime%100).toString()).substr(-2); 
+	//
+	return hourActual + ":" + minuteActual;
+}
 ========================================================get unique follow object
 function getUnique(arr, comp) {
 
