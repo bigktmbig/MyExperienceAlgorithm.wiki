@@ -1,4 +1,7 @@
-
+========================================scroll table header, body
+$('.table-body').on('scroll', function() {
+        $('.table-header').scrollLeft($(this).scrollLeft());
+    });
  ===================================================  x-www-form-urlencoded 2019/10/28
 let json ={data: {tensor: {values: ["football_player","6","name", "date", "age", "position", "years_in_toronto", "team", "player name","Date", "Age", "Position", "Years in Toronto", "School/Club Team","Average age of players in defence"]}}}; 
                  
