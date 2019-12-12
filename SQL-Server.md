@@ -62,78 +62,78 @@ GO
     1. start : SQL SERVER
     2. restart : SQL Vss Writter
 =========================================================Đệ Quy
-* CREATE TABLE #TREE_DATA
+* CREATE TABLE #ITEM_DATA
     (   
-        parent_task_id          INT 
-    ,   task_id                 INT
-    ,   project_id              NVARCHAR(10)
+        parent_item_id          INT 
+    ,   item_id                 INT
+    ,   category_id              NVARCHAR(10)
     )
     BEGIN
         -- Check whether data level 1 exist or not
 
         IF EXISTS ( SELECT  1
-                    FROM    Task WITH (NOLOCK)
+                    FROM    Item WITH (NOLOCK)
                     WHERE   
-                        Task.task_id = @P_task_id
+                        Item.item_id = @P_item_id
                     AND ISNULL(deleted_flag, 0)     =   0
                     )
         BEGIN
 
-            WITH TASK_CTE(
-                parent_task_id
-            ,   task_id
-            ,   project_id
+            WITH Item_CTE(
+                parent_item_id
+            ,   item_id
+            ,   category_id
             )
             AS
             ( 
-                -- Task level 1
+                -- Item level 1
 
                 SELECT
-                    ISNULL(Task.parent_task_id,0)   AS  parent_task_id
-                ,   ISNULL(Task.task_id,0)          AS  task_id
-                ,   Task.project_id                 AS  project_id
-                FROM Task WITH (NOLOCK)
+                    ISNULL(Item.parent_item_id,0)   AS  parent_item_id
+                ,   ISNULL(Item.item_id,0)          AS  item_id
+                ,   Item.category_id                 AS  category_id
+                FROM Item WITH (NOLOCK)
 
                 WHERE 
-                    (   @P_project_id               =   ''
-                    OR  (   @P_project_id           <>  '' 
-                        AND Task.project_id         =   @P_project_id 
+                    (   @P_category_id               =   ''
+                    OR  (   @P_category_id           <>  '' 
+                        AND Item.category_id         =   @P_category_id 
                         )
                     )
 
-                AND Task.task_id     =   @P_task_id 
-                AND ISNULL(Task.deleted_flag, 0)            =   0
+                AND Item.item_id     =   @P_item_id 
+                AND ISNULL(Item.deleted_flag, 0)            =   0
                 UNION ALL
-                -- Task level 2 and below
+                -- Item level 2 and below
 
                 SELECT 
-                    ISNULL(Task.parent_task_id,0)   AS  parent_task_id
-                ,   ISNULL(Task.task_id,0)          AS  task_id
-                ,   Task.project_id                 AS  project_id
-                FROM Task  WITH (NOLOCK)
+                    ISNULL(Item.parent_item_id,0)   AS  parent_item_id
+                ,   ISNULL(Item.item_id,0)          AS  item_id
+                ,   Item.category_id                 AS  category_id
+                FROM Item  WITH (NOLOCK)
 
-                INNER JOIN TASK_CTE
-                ON (    Task.project_id     =   TASK_CTE.project_id
-                    AND Task.task_id =   TASK_CTE.parent_task_id)
+                INNER JOIN Item_CTE
+                ON (    Item.category_id     =   Item_CTE.category_id
+                    AND Item.item_id =   Item_CTE.parent_item_id)
 
                 WHERE 
-                    (   @P_project_id               =   ''
-                    OR  (   @P_project_id           <> '' 
-                        AND Task.project_id         =   @P_project_id 
+                    (   @P_category_id               =   ''
+                    OR  (   @P_category_id           <> '' 
+                        AND Item.category_id         =   @P_category_id 
                         )
                     )
-                AND (   Task.deleted_flag IS NULL
-                    OR  Task.deleted_flag = 0
+                AND (   Item.deleted_flag IS NULL
+                    OR  Item.deleted_flag = 0
                     )
             
                 )
-                INSERT INTO #TREE_DATA
+                INSERT INTO #ITEM_DATA
                 SELECT
-                    TASK_CTE.parent_task_id
-                ,   TASK_CTE.task_id
-                ,   TASK_CTE.project_id
-                FROM TASK_CTE WITH (NOLOCK)
+                    Item_CTE.parent_item_id
+                ,   Item_CTE.item_id
+                ,   Item_CTE.category_id
+                FROM Item_CTE WITH (NOLOCK)
                 OPTION (MAXRECURSION 3)
             END
        END
-       SELECT * FROM #TREE_DATA
+       SELECT * FROM #ITEM_DATA
