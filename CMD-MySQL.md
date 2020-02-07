@@ -8,3 +8,7 @@
 * show struct of table: `describe [table_name](user)`
 * return more records when you used "GROUP_CONCAT": `$query = 'SET SESSION group_concat_max_len=1000000';`
 			`mysql_query($query);`
+* set local_infile 
+`mysql -h localhost -u root -p`
+`SET GLOBAL local_infile = true;`
+`SHOW GLOBAL VARIABLES LIKE 'local_infile';`
