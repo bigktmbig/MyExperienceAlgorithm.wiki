@@ -120,3 +120,5 @@ $data_return['memberReviewers'] = array();
 		</httpProtocol>
 	</system.webServer>
 </configuration>
+=========================================================export xls, xlsx not working (Maatwebsite/Laravel-Excel)
+Reson: đặt tên có chứa các ký tự đặc biệt, khoảng trắng, viết hoa, ...
