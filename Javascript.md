@@ -15,11 +15,20 @@
 
 `var unique = getUniqueElements(['cat', 'dog', 'cat']);``console.log(unique);`
 ===============================================================trim and replace extra spaces
-// NOTE the possible initial and trailing spaces
+* Resolve 1: // NOTE the possible initial and trailing spaces
 var str = "  The dog      has a long   tail, and it     is RED!  "
 str = str.replace(/^\s+|\s+$|\s+(?=\s)/g, "");
 
 // str -> "The dog has a long tail, and it is RED !"
+* Resolve 2: 
+// Trims & replaces any wihtespacing to single space between words
+String.prototype.clearExtraSpace = function(){
+  var _trimLeft  = /^\s+/,
+      _trimRight = /\s+$/,
+      _multiple  = /\s+/g;
+
+  return this.replace(_trimLeft, '').replace(_trimRight, '').replace(_multiple, ' ');
+};
 ================================================================get hour, minute from number
 
 function parseTimeFromNumber(pTime) {
