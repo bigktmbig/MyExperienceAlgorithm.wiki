@@ -14,6 +14,12 @@
 `}`
 
 `var unique = getUniqueElements(['cat', 'dog', 'cat']);``console.log(unique);`
+===============================================================trim and replace extra spaces
+// NOTE the possible initial and trailing spaces
+var str = "  The dog      has a long   tail, and it     is RED!  "
+str = str.replace(/^\s+|\s+$|\s+(?=\s)/g, "");
+
+// str -> "The dog has a long tail, and it is RED !"
 ================================================================get hour, minute from number
 
 function parseTimeFromNumber(pTime) {
