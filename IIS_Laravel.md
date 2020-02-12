@@ -3,9 +3,6 @@
 FastCgiModule
 "C:\Program Files\PHP\v7.0\php-cgi.exe"
 PHP7_via_FastCGI
-==========================sonarqube
-* create sonar-project.properties file
-* cd C:\sonarqube-6.7.2\sonarqube-6.7.2\bin\windows-x86-64 StartSonar.bat
 =================================web.config
 <configuration>
 <system.webServer>
