@@ -122,3 +122,8 @@ $data_return['memberReviewers'] = array();
 </configuration>
 =========================================================export xls, xlsx not working (Maatwebsite/Laravel-Excel)
 Reson: đặt tên file có chứa các ký tự đặc biệt, khoảng trắng, viết hoa, ...
+
+============================================update php vesion
+* Register again PHP version in IIS
+* Web.config 
+* Cấp quyền cho các folders(storage, public, ...)
