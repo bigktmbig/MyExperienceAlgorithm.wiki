@@ -165,3 +165,28 @@ $('#categories_filter_'+categories[i_jc]+' select.prices').on('change', function
 .html: <div class="ab"><div class="ac"></div><div class="ad"></div></div>
 <div class="ab"><div class="ac"></div><div class="ad"></div></div>
 <div class="ab"><div class="ac"></div><div class="ad"></div></div>
+=========================================== multi click and excute with last click
+* JS: 
+$(function() {
+  var clickTimeout;
+
+  $('.plus').on('click', function() {
+    clearTimeout(clickTimeout);
+
+    var oldVal = $('input').val();
+    var newVal = (parseInt($('input').val(),10) + 1);
+
+    $('input').val(newVal);
+
+    clickTimeout = setTimeout(function(){
+        $('#output').text($('input').val()); // replace with your update code
+    }, 500);
+  });
+});
+
+* HTML:
+`<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>`
+
+`<button type="button" class="plus">+</button>`
+`<input type="text" value="1">`
+`<div>Updates on last click: <span id="output">1</span></div>`
