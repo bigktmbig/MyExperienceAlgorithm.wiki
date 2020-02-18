@@ -12,3 +12,14 @@
 `mysql -h localhost -u root -p`
 `SET GLOBAL local_infile = true;`
 `SHOW GLOBAL VARIABLES LIKE 'local_infile';`
+====================================
+
+ALTER USER 'username'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+
+GRANT ALL PRIVILEGES ON brse_rails.* TO 'ans_admin'@'localhost';
+
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+
+mysql> FLUSH PRIVILEGES;
+
+GRANT ALL ON brse_rails TO 'ans_admin'@'localhost' BY '123';
