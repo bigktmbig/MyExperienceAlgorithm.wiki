@@ -16,10 +16,10 @@
 
 ALTER USER 'username'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
 
-GRANT ALL PRIVILEGES ON brse_rails.* TO 'ans_admin'@'localhost';
+GRANT ALL PRIVILEGES ON brse_rails.* TO 'big_admin'@'localhost';
 
 ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
 
 mysql> FLUSH PRIVILEGES;
 
-GRANT ALL ON brse_rails TO 'ans_admin'@'localhost' BY '123';
+GRANT ALL ON brse_rails TO 'big_admin'@'localhost' BY '123';
