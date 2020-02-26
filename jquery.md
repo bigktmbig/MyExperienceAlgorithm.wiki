@@ -190,3 +190,6 @@ $(function() {
 `<button type="button" class="plus">+</button>`
 `<input type="text" value="1">`
 `<div>Updates on last click: <span id="output">1</span></div>`
+=============================================2020/02/26 draft unsave data
+var oldDraft = $("#draft input, textarea, select").serialize();
+                var newDraft = $("#draft").data('serialize');
