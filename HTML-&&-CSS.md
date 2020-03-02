@@ -31,3 +31,5 @@
 `.checkbox-horizontal, .radio-horizontal {`
     `display: inline-block !important;`
 `}`
+
+* USe uniform.js
