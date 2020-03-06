@@ -111,3 +111,7 @@ setcookie($name, $value, $expire, $path, $domain, $secure, $httponly )
     `echo $days[$day];`
     `?>`
     `<?php } ?>`
+
+
+=============================================Get lasr date of month
+$lastDateOfMonth = date('d', strtotime(date($curYear . '-' . $curMonth . '-t')));
