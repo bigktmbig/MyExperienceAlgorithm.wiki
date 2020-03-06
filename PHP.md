@@ -114,4 +114,4 @@ setcookie($name, $value, $expire, $path, $domain, $secure, $httponly )
 
 
 =============================================Get lasr date of month
-$lastDateOfMonth = date('d', strtotime(date($curYear . '-' . $curMonth . '-t')));
+$lastDate = date('d', strtotime(date("Y-m-t", strtotime($curYear . '-' . $curMonth . '-15'))));
