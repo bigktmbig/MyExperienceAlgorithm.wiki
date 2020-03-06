@@ -94,3 +94,20 @@ $startTime = substr(str_pad('830', 4, "0", STR_PAD_LEFT), -4, 2) .':' . substr(s
                                 $endTime = substr(str_pad('1730', 4, "0", STR_PAD_LEFT), -4, 2) .':' . substr(str_pad('1730', 4, "0", STR_PAD_RIGHT), -2);
 ============================================set cookie
 setcookie($name, $value, $expire, $path, $domain, $secure, $httponly )
+
+======================================================== JP calendar
+<?php 
+
+                                function getDay($date) {
+                                    return date('w', strtotime($date));
+                                }
+                                $curYear = date("Y");
+                                $curMonth = date("m");
+
+                                $curMonth = 4;
+                                $days = array('日', '月', '火', '水', '木', '金', '土');
+                                for ($i = 1; $i <= 10; $i++){
+                                    $day = getDay($curYear . '-' . $curMonth . '-' . $i);
+                                    echo $days[$day];
+                                    ?>
+                            <?php } ?>
