@@ -1,3 +1,24 @@
+================================================reset all value in div
+divParent.find(':input').each(function() {
+                    switch(this.type) {
+                        case 'password':
+                        case 'text':
+                        case 'textarea':
+                        case 'file':
+                        case 'select-one':
+                        case 'select-multiple':
+                        case 'date':
+                        case 'number':
+                        case 'tel':
+                        case 'email':
+                        $(this).val('');
+                        break;
+                        case 'checkbox':
+                        case 'radio':
+                        this.checked = false;
+                        break;
+                    }
+                });
 ========================================scroll table header, body
 $('.table-body').on('scroll', function() {
         $('.table-header').scrollLeft($(this).scrollLeft());
