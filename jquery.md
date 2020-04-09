@@ -1,3 +1,24 @@
+======================================================stop href a
+Cachs 1:
+    $(document).on('click', '#sidebar_menu ul.sub li a', function(e){
+        e.preventDefault();
+         var pathNm = $(this).attr('href');
+         _beforeLeaveAPage(function function_name() {
+            // back to screen
+            location.href = pathNm;
+        });
+    });
+cách 2:
+    $(document).on('click', '#sidebar_menu ul.sub li a', function(e){
+        return false;
+    });
+    $(document).on('click', '#sidebar_menu ul.sub li a.link', function(e){
+        var pathNm = $(this).data('path-name');
+        _beforeLeaveAPage(function function_name() {
+            // back to screen
+            location.href = pathNm;
+        });
+    });
 ================================================reset all value in div
 divParent.find(':input').each(function() {
                     switch(this.type) {
