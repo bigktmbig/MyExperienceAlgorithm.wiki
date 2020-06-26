@@ -18,3 +18,6 @@ shift + chuột phải kéo
 ====================
 ctrl+K,ctrl+C	comment
 ctrl+K,ctrl+U	uncomment
+
+=================
+--disable-gpu"
