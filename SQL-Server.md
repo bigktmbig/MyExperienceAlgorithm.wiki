@@ -1,3 +1,9 @@
+
+
+=================================================================================Lỗi thường gặp
+1/string or binary data would be truncated
+=> Do update/insert 1 field nào đó có data length quá dài so với dữ liệu khai báo
+
 =================================================================================backup table
 select * into t_pay_total_bk from t_pay_total
 
