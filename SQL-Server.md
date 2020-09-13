@@ -1,3 +1,7 @@
+
+
+========================================================= Gom nhom so thu tu theo field
+ROW_NUMBER() OVER (PARTITION BY #SAMPLE.sample_cd ORDER BY #SAMPLE.sample_cd ) as index_no 
 ============================================================================ De quy
 	;WITH CTE_SAMPLE (sample_cd, sample_money) AS
 	(SELECT	DISTINCT
