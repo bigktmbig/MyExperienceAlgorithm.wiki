@@ -1,4 +1,30 @@
+============================================================================ De quy
+	;WITH CTE_SAMPLE (sample_cd, sample_money) AS
+	(SELECT	DISTINCT
+		sample_detail_2.sample_cd		as sample_cd											
+	,	sample_detail_1.sample_money															
+	FROM																		
+		sample_detail_2																		
+	INNER JOIN sample_detail_1 ON(																	
+		sample_detail_2.sample_no 	= sample_detail_1.sample_no
+		AND sample_detail_1.flag	= 0
+	)
+	INNER JOIN tbl_sample ON (
+		sample_detail_2.sample_cd = tbl_sample.sample_cd
+	)
+	WHERE FORMAT(sample_detail_2.sample_date, 'yyyy/MM/dd') >= ISNULL(sample_detail_1.sample_date,'1900/01/01')
+	)
 
+	INSERT INTO #SAMPLE_1
+	SELECT	
+		CTE_SAMPLE.sample_cd										
+	,	SUM(CTE_SAMPLE.sample_money)																
+	FROM														
+		CTE_SAMPLE
+	GROUP BY
+		CTE_SAMPLE.sample_cd	
+	ORDER BY 
+		CTE_SAMPLE.sample_cd	
 
 =================================================================================Lỗi thường gặp
 1/string or binary data would be truncated
