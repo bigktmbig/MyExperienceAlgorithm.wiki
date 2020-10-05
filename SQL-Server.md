@@ -1,5 +1,42 @@
 
+============================================================== WITH tăng id
 
+Declare @T_RESULT TABLE
+(
+	countNum	BIGINT		DEFAULT		0		
+	
+,	PRIMARY KEY
+	(
+		countNum
+	)
+)
+;WITH CTE AS
+	(
+		-- 
+		SELECT
+			1 AS countNum
+		UNION ALL
+		--
+		SELECT
+			(CTE.countNum + 1) AS countNum
+		FROM
+			CTE
+		WHERE
+			(CTE.countNum < 6)
+	)
+	-- 
+	INSERT INTO @T_RESULT
+	(
+		countNum
+	)
+	SELECT
+		CTE.countNum
+	FROM
+		CTE
+	OPTION
+		-- max loop
+		(MAXRECURSION 1000)
+select * from  @T_RESULT
 ========================================================= Gom nhom so thu tu theo field
 ROW_NUMBER() OVER (PARTITION BY #SAMPLE.sample_cd ORDER BY #SAMPLE.sample_cd ) as index_no 
 ============================================================================ De quy
