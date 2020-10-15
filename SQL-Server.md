@@ -72,7 +72,8 @@ ROW_NUMBER() OVER (PARTITION BY #SAMPLE.sample_cd ORDER BY #SAMPLE.sample_cd ) a
 => Do update/insert 1 field nào đó có data length quá dài so với dữ liệu khai báo
 
 =================================================================================backup table
-select * into t_pay_total_bk from t_pay_total
+
+* select * into t_pay_total_bk from t_pay_total
 
 =================================================================================
 DROP TABLE [dbo].[Example]
