@@ -635,3 +635,13 @@ var time1      = $('#start_time').val();
             hourActual   = ('0000' + (parseInt(totalTime/60)).toString()).substr(-2);
             minuteActual = ('0000' + (totalTime%60).toString()).substr(-2);
             $('#actual').val(hourActual + ":" + minuteActual);
+
+=======================================================2020/10/19 IE browser do not declare default value in function
+function(ab = '') {     // wrong
+}
+
+function(ab) {           // right
+if(ab === undefinded) {
+   ab = '';
+}
+}
