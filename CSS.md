@@ -45,3 +45,24 @@ body::after{
   right: 20px;
   bottom: 30px;
 }
+
+
+=====================================================20201029 list image center in div
+#no_test #no_test_card_list {
+    margin: 0px -10px;
+}
+#no_test .section-content .card-content {
+    display: inline-block;
+    width: calc(33.33333333% - 24px);
+    vertical-align: middle;
+    margin: 10px;
+}
+#no_test .section-content .card-lbl {
+    padding-top: 5px;
+}
+#no_test .section-content .card-title {
+    margin: 0px;
+}
+#no_test .section-content .card-img {
+    width: 100%;
+}
