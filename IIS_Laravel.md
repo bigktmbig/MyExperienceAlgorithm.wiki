@@ -124,3 +124,42 @@ Reson: đặt tên file có chứa các ký tự đặc biệt, khoảng trắng
 * Register again PHP version in IIS
 * Web.config 
 * Cấp quyền cho các folders(storage, public, ...)
+=======================================================Override method auth forgot password
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Password;
+
+class ForgotPasswordController extends Controller
+{
+    /*
+    |--------------------------------------------------------------------------
+    | Password Reset Controller
+    |--------------------------------------------------------------------------
+    |
+    | This controller is responsible for handling password reset emails and
+    | includes a trait which assists in sending these notifications from
+    | your application to your users. Feel free to explore this trait.
+    |
+    */
+
+    use SendsPasswordResetEmails;
+    /**
+     * Send a reset link to the given user.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function sendResetLinkEmail(Request $request)
+    {
+        return 123;
+    }
+}
+====================================================================== make ui auth for laravel ^6.x
+composer create-project --prefer-dist laravel/laravel blog "6.*"
+composer require laravel/ui:^1.0 --dev
+php artisan ui:auth
