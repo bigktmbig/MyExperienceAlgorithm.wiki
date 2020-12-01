@@ -163,3 +163,71 @@ class ForgotPasswordController extends Controller
 composer create-project --prefer-dist laravel/laravel blog "6.*"
 composer require laravel/ui:^1.0 --dev
 php artisan ui:auth
+
+===============================================================Helper custom pagination
+{!! $paginator->pagination() !!}
+
+<?php
+namespace App\Helpers;
+
+class PaginatorHelper {
+	protected $perPage;
+	protected $pageTotal;
+	protected $currentPage;
+	protected $linkLimit 	= 7;
+
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct($currentPage, $perPage, $totalItems)
+    {
+    	$this->currentPage 	= $currentPage;
+    	$this->perPage 		= $perPage;
+    	$this->pageTotal 	= ceil($totalItems / $perPage);
+
+    }
+
+    public function pagination()
+    {
+    	$tmpClass = '';
+    	if ($this->currentPage == 1) {
+    		$tmpClass = 'disabled';
+    	}
+    	$html = '<ul class="pagination justify-content-end">' .
+		        '<li data-page="1" class="page-item ' . $tmpClass . '">' .
+		           	'<a class="page-link" href="#">First</a>' .
+		         '</li>';
+		        for ($i = 1; $i <= $this->pageTotal; $i++){
+		            $half_total_links = floor($this->linkLimit / 2);
+		            $from 	= $this->currentPage - $half_total_links;
+		            $to 	= $this->currentPage + $half_total_links;
+		            if ($this->currentPage < $half_total_links) {
+		               $to += $half_total_links - $this->currentPage;
+		            }
+		            if ($this->pageTotal - $this->currentPage < $half_total_links) {
+		                $from -= $half_total_links - ($this->pageTotal - $this->currentPage) - 1;
+		            }
+		            if ($from < $i && $i < $to){
+
+		            	if ($this->currentPage == $i) {
+		            		$tmpClass = 'active';
+		            	}else {
+		            		$tmpClass = '';
+		            	}
+		                $html .= '<li data-page="' . $i . '" class="page-item ' . $tmpClass . '">' .
+		                    '<a class="page-link" href="#">' . $i . '</a>' .
+		                '</li>';
+		            }
+		        }
+		        if ($this->currentPage == $this->pageTotal) {
+		        	$tmpClass = 'disabled';
+		        }
+		        $html .= '<li data-page="" class="page-item ' . $tmpClass . '">' .
+		            '<a class="page-link" href="#">Last</a>' .
+		        '</li>' .
+		    '</ul>';
+		    return $html;
+    }
+}
