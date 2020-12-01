@@ -197,7 +197,7 @@ class PaginatorHelper {
     	}
     	$html = '<ul class="pagination justify-content-end">' .
 		        '<li data-page="1" class="page-item ' . $tmpClass . '">' .
-		           	'<a class="page-link" href="#">First</a>' .
+		           	'<a class="page-link" href="#"><i class="fa fa-angle-double-left"></i></a>' .
 		         '</li>';
 		        for ($i = 1; $i <= $this->pageTotal; $i++){
 		            $half_total_links = floor($this->linkLimit / 2);
@@ -225,7 +225,7 @@ class PaginatorHelper {
 		        	$tmpClass = 'disabled';
 		        }
 		        $html .= '<li data-page="" class="page-item ' . $tmpClass . '">' .
-		            '<a class="page-link" href="#">Last</a>' .
+		            '<a class="page-link" href="#"><i class="fa fa-angle-double-right"></i></a>' .
 		        '</li>' .
 		    '</ul>';
 		    return $html;
